@@ -1,0 +1,52 @@
+SQLSTATE[42S22]: Column not found: 1054 Unknown column 'display_name' in 'field list'
+SQL: SELECT id, username, password, email, display_name, first_name, last_name, is_active FROM users WHERE username = ? LIMIT 1
+Params: ["admin"]
+SQLSTATE[42S22]: Column not found: 1054 Unknown column 'display_name' in 'field list'
+SQL: SELECT id, username, password, email, display_name, first_name, last_name, is_active FROM users WHERE username = ? LIMIT 1
+Params: ["admin"]
+SQLSTATE[42S22]: Column not found: 1054 Unknown column 'created_by' in 'field list'
+SQL: 
+                    INSERT INTO ledger_entries (entity_id, voucher_id, account_id, entry_date, debit_amount, credit_amount, base_debit, base_credit, currency_code, exchange_rate, narration, created_by)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'INR', 1, ?, ?)
+                
+Params: [1,"1%202%203%204%205%206%207%208%209%2010%2011%2012%2013%2014%2015%2016%2017%2018%2019%2020%2021%2022%2023%2024%2025%2026%2027%2028%2029%2030%2031%2032%2033%2034%2035%2036%2037%2038%2039%2040%2041%2042%2043%2044%2045%2046%2047%2048%2049%2050%2051%2052%2053%2054",18,"2026-05-01","0.00","500.00","0.00","500.00","Test curl voucher",1]
+SQLSTATE[42S22]: Column not found: 1054 Unknown column 'u.display_name' in 'field list'
+SQL: 
+            SELECT v.*, vt.name as voucher_type, vt.short_name as voucher_type_short,
+                   u.display_name as created_by_name
+            FROM vouchers v
+            JOIN voucher_types vt ON v.voucher_type_id = vt.id
+            LEFT JOIN users u ON v.created_by = u.id
+            WHERE v.id = ? AND v.entity_id = ?
+        
+Params: ["3",1]
+SQLSTATE[42S22]: Column not found: 1054 Unknown column 'u.display_name' in 'field list'
+SQL: 
+            SELECT v.*, vt.name as voucher_type, vt.short_name as voucher_type_short,
+                   u.display_name as created_by_name
+            FROM vouchers v
+            JOIN voucher_types vt ON v.voucher_type_id = vt.id
+            LEFT JOIN users u ON v.created_by = u.id
+            WHERE v.id = ? AND v.entity_id = ?
+        
+Params: ["3",1]
+SQLSTATE[42S22]: Column not found: 1054 Unknown column 'u.display_name' in 'field list'
+SQL: 
+            SELECT v.*, vt.name as voucher_type, vt.short_name as voucher_type_short,
+                   u.display_name as created_by_name
+            FROM vouchers v
+            JOIN voucher_types vt ON v.voucher_type_id = vt.id
+            LEFT JOIN users u ON v.created_by = u.id
+            WHERE v.id = ? AND v.entity_id = ?
+        
+Params: ["4",1]
+SQLSTATE[42S22]: Column not found: 1054 Unknown column 'u.display_name' in 'field list'
+SQL: 
+            SELECT v.*, vt.name as voucher_type, vt.short_name as voucher_type_short,
+                   u.display_name as created_by_name
+            FROM vouchers v
+            JOIN voucher_types vt ON v.voucher_type_id = vt.id
+            LEFT JOIN users u ON v.created_by = u.id
+            WHERE v.id = ? AND v.entity_id = ?
+        
+Params: ["3",1]

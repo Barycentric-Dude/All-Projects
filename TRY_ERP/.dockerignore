@@ -1,0 +1,11 @@
+.git/
+.gitignore
+vendor/
+node_modules/
+.docker/
+docker/data/
+*.log
+*.bat
+*.md
+.DS_Store
+Thumbs.db

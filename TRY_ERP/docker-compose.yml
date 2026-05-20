@@ -1,0 +1,57 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: tryerp-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: '!!April@2026!!'
+      MYSQL_DATABASE: try_erp
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./docker/db/my.cnf:/etc/mysql/conf.d/tryerp.cnf:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p!!April@2026!!"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - tryerp-net
+
+  app:
+    build: .
+    container_name: tryerp-app
+    restart: unless-stopped
+    ports:
+      - "9876:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: try_erp
+      DB_USER: root
+      DB_PASS: '!!April@2026!!'
+      APP_ENV: development
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:9876
+      JWT_SECRET: zX9mP4kL7qR2vW8nB1jH5tY3cF6eA0dS
+      JWT_EXPIRY: 3600
+      SESSION_LIFETIME: 120
+      SESSION_NAME: tryerp_session
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - tryerp-net
+    entrypoint: ["/var/www/html/docker/entrypoint.sh"]
+
+volumes:
+  mysql_data:
+
+networks:
+  tryerp-net:
+    driver: bridge

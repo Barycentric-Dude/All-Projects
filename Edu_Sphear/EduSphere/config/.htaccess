@@ -1,0 +1,21 @@
+Order Allow,Deny
+Deny from all
+
+<FilesMatch "\.(php|inc|log)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "^(index\.php|database\.php|app\.php)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "\.(env|json|lock|md|yml|yaml|xml|dist)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

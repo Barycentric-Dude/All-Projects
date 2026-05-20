@@ -1,0 +1,15 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh}
+.auth-wrapper{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+.auth-container{width:100%;max-width:460px}
+.auth-title{font-size:1.75rem;font-weight:700;color:#fff;margin-bottom:0.25rem}
+.auth-subtitle{font-size:0.9rem;color:rgba(255,255,255,0.8)}
+.auth-card .card{border-radius:1rem;overflow:hidden}
+.auth-card .card-body{padding:2.5rem}
+.form-control-lg{border-radius:0.5rem;padding:0.75rem 1rem;font-size:0.95rem}
+.form-control-lg:focus{border-color:#667eea;box-shadow:0 0 0 0.2rem rgba(102,126,234,0.25)}
+.btn-primary{background:linear-gradient(135deg,#667eea,#764ba2);border:none;border-radius:0.5rem;padding:0.75rem;font-weight:600}
+.btn-primary:hover{background:linear-gradient(135deg,#5a6fd6,#6a4192);transform:translateY(-1px);box-shadow:0 4px 12px rgba(102,126,234,0.4)}
+.input-group-text{background:#f8f9fc;border-radius:0.5rem 0 0 0.5rem}
+.form-check-input:checked{background-color:#667eea;border-color:#667eea}
+.toggle-password{border-radius:0 0.5rem 0.5rem 0}

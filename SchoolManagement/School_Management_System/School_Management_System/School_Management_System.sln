@@ -1,0 +1,29 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29613.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "School_Management_System", "School_Management_System\School_Management_System.csproj", "{678549F4-A57D-4AD9-82FC-EE88D935FA1E}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "PEMSchool", "PEMSchool\PEMSchool.vdproj", "{F20AE5D6-0BBA-48BD-A24F-DA29A7375598}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{678549F4-A57D-4AD9-82FC-EE88D935FA1E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{678549F4-A57D-4AD9-82FC-EE88D935FA1E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{678549F4-A57D-4AD9-82FC-EE88D935FA1E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{678549F4-A57D-4AD9-82FC-EE88D935FA1E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F20AE5D6-0BBA-48BD-A24F-DA29A7375598}.Debug|Any CPU.ActiveCfg = Debug
+		{F20AE5D6-0BBA-48BD-A24F-DA29A7375598}.Release|Any CPU.ActiveCfg = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5D886CDC-179E-4A66-B604-83712730473C}
+	EndGlobalSection
+EndGlobal
