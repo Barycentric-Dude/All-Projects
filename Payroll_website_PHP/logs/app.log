@@ -1,0 +1,263 @@
+2026-05-06 21:13:20,384 INFO: Payroll Management System startup [in C:\Payroll_website/backend\app\app.py:172]
+2026-05-06 21:14:24,647 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-06 21:15:06,671 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-06 21:17:33,630 ERROR: Exception on /api/auth/signin [POST] [in C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py:875]
+Traceback (most recent call last):
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\controllers\auth_controller.py", line 49, in signin
+    user, access_token, refresh_token, error = AuthService.signin(
+                                               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\services\auth_service.py", line 51, in signin
+    if not user.check_password(password):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\models\user.py", line 26, in check_password
+    return check_password_hash(self.password_hash, password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\security.py", line 142, in check_password_hash
+    return hmac.compare_digest(_hash_internal(method, salt, password)[0], hashval)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\security.py", line 81, in _hash_internal
+    raise ValueError(f"Invalid hash method '{method}'.")
+ValueError: Invalid hash method ''.
+2026-05-06 21:17:45,521 ERROR: Exception on /api/auth/signin [POST] [in C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py:875]
+Traceback (most recent call last):
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\controllers\auth_controller.py", line 49, in signin
+    user, access_token, refresh_token, error = AuthService.signin(
+                                               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\services\auth_service.py", line 51, in signin
+    if not user.check_password(password):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\models\user.py", line 26, in check_password
+    return check_password_hash(self.password_hash, password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\security.py", line 142, in check_password_hash
+    return hmac.compare_digest(_hash_internal(method, salt, password)[0], hashval)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\security.py", line 81, in _hash_internal
+    raise ValueError(f"Invalid hash method '{method}'.")
+ValueError: Invalid hash method ''.
+2026-05-06 21:18:03,470 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-06 21:18:19,540 ERROR: Exception on /api/auth/signin [POST] [in C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py:875]
+Traceback (most recent call last):
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\controllers\auth_controller.py", line 49, in signin
+    user, access_token, refresh_token, error = AuthService.signin(
+                                               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\services\auth_service.py", line 51, in signin
+    if not user.check_password(password):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\models\user.py", line 26, in check_password
+    return check_password_hash(self.password_hash, password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\security.py", line 142, in check_password_hash
+    return hmac.compare_digest(_hash_internal(method, salt, password)[0], hashval)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\security.py", line 81, in _hash_internal
+    raise ValueError(f"Invalid hash method '{method}'.")
+ValueError: Invalid hash method ''.
+2026-05-06 21:19:56,527 ERROR: Exception on /api/auth/signin [POST] [in C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py:875]
+Traceback (most recent call last):
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\controllers\auth_controller.py", line 49, in signin
+    user, access_token, refresh_token, error = AuthService.signin(
+                                               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\services\auth_service.py", line 51, in signin
+    if not user.check_password(password):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\models\user.py", line 26, in check_password
+    return check_password_hash(self.password_hash, password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\security.py", line 142, in check_password_hash
+    return hmac.compare_digest(_hash_internal(method, salt, password)[0], hashval)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\security.py", line 81, in _hash_internal
+    raise ValueError(f"Invalid hash method '{method}'.")
+ValueError: Invalid hash method ''.
+2026-05-06 21:24:22,931 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-06 21:25:07,390 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-06 21:25:21,385 ERROR: Exception on /api/auth/signin [POST] [in C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py:875]
+Traceback (most recent call last):
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\controllers\auth_controller.py", line 49, in signin
+    user, access_token, refresh_token, error = AuthService.signin(
+                                               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\services\auth_service.py", line 51, in signin
+    if not user.check_password(password):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\models\user.py", line 26, in check_password
+    return check_password_hash(self.password_hash, password)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\security.py", line 142, in check_password_hash
+    return hmac.compare_digest(_hash_internal(method, salt, password)[0], hashval)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\werkzeug\security.py", line 81, in _hash_internal
+    raise ValueError(f"Invalid hash method '{method}'.")
+ValueError: Invalid hash method ''.
+2026-05-06 21:28:58,046 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-06 21:29:19,932 ERROR: Exception on /api/employees [GET] [in C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py:875]
+Traceback (most recent call last):
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\controllers\employee_controller.py", line 28, in get_employees
+    role = identity['role']
+           ~~~~~~~~^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+2026-05-06 21:33:34,147 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-06 22:39:36,164 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-06 22:56:14,516 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-06 23:31:08,995 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-07 23:42:32,847 INFO: Payroll Management System startup [in C:\Payroll_website/backend\app\app.py:172]
+2026-05-07 23:42:49,182 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-08 22:22:04,423 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-08 22:22:07,120 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-08 22:22:32,296 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-08 22:29:25,521 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-08 22:59:56,814 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-08 23:09:58,974 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-08 23:22:07,718 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-08 23:42:49,557 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-08 23:42:58,909 ERROR: Exception on /api/reports/salary-register-detailed [GET] [in C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py:875]
+Traceback (most recent call last):
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\controllers\report_controller.py", line 245, in salary_register_detailed
+    'uan': emp.uan_number or '',
+           ^^^^^^^^^^^^^^
+AttributeError: 'Employee' object has no attribute 'uan_number'
+2026-05-08 23:43:24,966 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-09 00:23:49,215 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-09 00:34:13,377 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-09 01:02:37,853 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-09 01:05:58,858 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:172]
+2026-05-09 01:08:52,743 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:177]
+2026-05-09 01:09:12,466 ERROR: Exception on /api/leaves/types [POST] [in C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py:875]
+Traceback (most recent call last):
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Payroll_website\backend\app\controllers\leave_controller.py", line 59, in create_leave_type
+    audit_log(identity['id'], 'create_leave_type', f"Created leave type: {lt.name}")
+              ~~~~~~~~^^^^^^
+KeyError: 'id'
+2026-05-09 01:10:01,631 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:177]
+2026-05-09 01:34:44,884 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:177]
+2026-05-09 01:47:14,704 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:182]
+2026-05-13 15:03:47,980 INFO: Payroll Management System startup [in C:\Payroll_website\backend\app\app.py:182]

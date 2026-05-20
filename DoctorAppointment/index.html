@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Karve's Psychiatric Clinic - Professional Mental Health Care</title>
+    <meta name="description" content="Professional psychiatric consultation, counseling, and mental health services. Compassionate care for children, adults, couples, and families.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .lp-nav { position:fixed; top:0; left:0; right:0; z-index:1000; background:rgba(30,58,95,0.97); backdrop-filter:blur(8px); padding:0 24px; height:68px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.08); }
+        .lp-nav-logo { display:flex; align-items:center; gap:10px; color:white; text-decoration:none; }
+        .lp-nav-logo span { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:600; }
+        .lp-nav-logo i { font-size:1.4rem; background:rgba(255,255,255,0.12); width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:8px; }
+        .lp-nav-links { display:flex; gap:4px; list-style:none; margin:0; padding:0; align-items:center; flex-wrap:wrap; }
+        .lp-nav-links li a { color:rgba(255,255,255,0.8); text-decoration:none; padding:8px 14px; border-radius:6px; font-size:0.88rem; font-weight:500; transition:all 0.2s; white-space:nowrap; }
+        .lp-nav-links li a:hover { background:rgba(255,255,255,0.1); color:white; }
+        .lp-nav-links li a.cta-btn { background:var(--secondary); color:white; padding:8px 18px; font-weight:600; }
+        .lp-nav-links li a.cta-btn:hover { background:#2980b9; }
+        .lp-mobile-toggle { display:none; background:none; border:none; color:white; font-size:1.4rem; cursor:pointer; padding:8px; }
+
+        .lp-hero { padding-top:68px; min-height:100vh; display:flex; align-items:center; background:linear-gradient(135deg, var(--primary) 0%, #0f2744 50%, var(--primary-light) 100%); position:relative; overflow:hidden; }
+        .lp-hero::before { content:''; position:absolute; inset:0; background:url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.03"><path d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/></g></g></svg>'); opacity:0.6; }
+        .lp-hero-inner { display:grid; grid-template-columns:1fr 400px; gap:48px; max-width:1200px; margin:0 auto; padding:60px 24px; width:100%; position:relative; z-index:1; align-items:center; }
+        .lp-hero-text { color:white; }
+        .lp-hero-text h1 { font-family:'Playfair Display',serif; font-size:3rem; font-weight:700; line-height:1.2; margin-bottom:16px; }
+        .lp-hero-text h1 span { color:var(--secondary); }
+        .lp-hero-text p { font-size:1.05rem; line-height:1.8; opacity:0.9; margin-bottom:12px; max-width:600px; }
+        .lp-hero-tagline { display:inline-block; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); padding:10px 20px; border-radius:8px; font-size:0.9rem; margin-top:12px; font-weight:500; letter-spacing:0.3px; }
+
+        .lp-auth-card { background:white; border-radius:16px; padding:32px; box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+        .lp-auth-card .auth-tabs { display:flex; gap:0; margin-bottom:24px; background:var(--background); border-radius:8px; padding:4px; }
+        .lp-auth-card .auth-tabs button { flex:1; padding:10px; border:none; background:transparent; font-weight:600; font-size:0.9rem; border-radius:6px; cursor:pointer; color:var(--text-secondary); transition:all 0.2s; }
+        .lp-auth-card .auth-tabs button.active { background:white; color:var(--primary); box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+        .lp-auth-card .auth-form { }
+        .lp-auth-card .auth-form.hidden { display:none; }
+
+        .lp-section { padding:80px 24px; }
+        .lp-section-title { text-align:center; font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:700; color:var(--text-primary); margin-bottom:12px; }
+        .lp-section-subtitle { text-align:center; color:var(--text-secondary); font-size:1.05rem; max-width:700px; margin:0 auto 48px; line-height:1.7; }
+        .lp-container { max-width:1200px; margin:0 auto; }
+
+        .lp-about-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+        .lp-about-img { width:100%; border-radius:16px; height:400px; object-fit:cover; box-shadow:var(--shadow); }
+        .lp-about-text { font-size:1rem; line-height:1.9; color:var(--text-secondary); }
+        .lp-about-text p { margin-bottom:16px; }
+
+        .lp-services { background:var(--background); }
+        .lp-services-grid { display:flex; flex-direction:column; gap:20px; }
+        .service-category-label { font-size:1.15rem; font-weight:700; color:var(--primary); padding:12px 0 4px; margin-top:8px; border-bottom:2px solid var(--secondary); }
+        .lp-tiles-grid { display:grid; gap:16px; }
+        .lp-tiles-grid.cols-1 { grid-template-columns:1fr; }
+        .lp-tiles-grid.cols-2 { grid-template-columns:repeat(2,1fr); }
+        .lp-tiles-grid.cols-3 { grid-template-columns:repeat(3,1fr); }
+        .lp-tiles-grid.cols-4 { grid-template-columns:repeat(4,1fr); }
+        @media (max-width:768px) {
+            .lp-tiles-grid.cols-3, .lp-tiles-grid.cols-4 { grid-template-columns:repeat(2,1fr); }
+        }
+        @media (max-width:500px) {
+            .lp-tiles-grid.cols-2, .lp-tiles-grid.cols-3, .lp-tiles-grid.cols-4 { grid-template-columns:1fr; }
+            .lp-tile-two-col, .lp-tile-alternating { flex-direction:column !important; }
+            .lp-tile-two-col .lp-tile-img, .lp-tile-alternating .lp-tile-img { width:100%; }
+        }
+
+        .lp-tile { background:white; border-radius:12px; overflow:hidden; border:1px solid var(--border); transition:all 0.3s; }
+        .lp-tile:hover { box-shadow:var(--shadow); transform:translateY(-2px); border-color:var(--secondary); }
+        .lp-tile h4 { font-size:0.95rem; font-weight:600; color:var(--text-primary); margin:0 0 6px; }
+        .lp-tile p { font-size:0.82rem; color:var(--text-light); line-height:1.5; margin:0; }
+        .lp-tile img { display:block; max-width:100%; height:auto; }
+
+        /* Vertical */
+        .lp-tile-vertical .lp-tile-img { width:100%; background:rgba(52,152,219,0.08); display:flex; align-items:center; justify-content:center; }
+        .lp-tile-vertical .lp-tile-img-icon i { font-size:2.2rem; color:var(--secondary); opacity:0.5; padding:32px 0; }
+        .lp-tile-vertical .lp-tile-img-src { width:100%; height:auto; display:block; }
+        .lp-tile-vertical .lp-tile-text { padding:16px 18px 18px; }
+
+        /* Two Column */
+        .lp-tile-two-col { display:flex; }
+        .lp-tile-two-col .lp-tile-img { width:40%; background:rgba(52,152,219,0.08); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+        .lp-tile-two-col .lp-tile-img-src { width:100%; height:auto; display:block; max-height:240px; object-fit:contain; }
+        .lp-tile-two-col .lp-tile-img-icon i { font-size:2.2rem; color:var(--secondary); opacity:0.5; padding:32px 0; }
+        .lp-tile-two-col .lp-tile-text { padding:16px 20px; flex:1; }
+
+        /* Alternating */
+        .lp-tile-alternating { display:flex; flex-direction:row-reverse; }
+        .lp-tile-alternating .lp-tile-img { width:40%; background:rgba(52,152,219,0.08); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+        .lp-tile-alternating .lp-tile-img-src { width:100%; height:auto; display:block; max-height:240px; object-fit:contain; }
+        .lp-tile-alternating .lp-tile-img-icon i { font-size:2.2rem; color:var(--secondary); opacity:0.5; padding:32px 0; }
+        .lp-tile-alternating .lp-tile-text { padding:16px 20px; flex:1; }
+
+        /* Grid (mini 2x2 inside tile) */
+        .lp-tile-grid { padding:16px; }
+        .lp-tile-grid-title { margin-bottom:12px !important; }
+        .lp-tile-grid-blocks { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+        .lp-tile-grid-block { }
+        .lp-tile-grid-img { width:100%; height:auto; border-radius:6px; margin-bottom:6px; display:block; }
+        .lp-tile-grid-block p { font-size:0.78rem; }
+
+        /* Zigzag */
+        .lp-tile-zigzag { padding:16px; }
+        .lp-tile-zigzag > h4 { margin-bottom:12px !important; }
+        .lp-tile-zigzag-row { display:flex; gap:12px; margin-bottom:10px; align-items:flex-start; }
+        .lp-tile-zigzag-row.reverse { flex-direction:row-reverse; }
+        .lp-tile-zigzag-img { width:120px; flex-shrink:0; }
+        .lp-tile-zigzag-img-src { width:100%; height:auto; border-radius:6px; display:block; }
+        .lp-tile-zigzag-text { flex:1; }
+
+        /* Card */
+        .lp-tile-card { }
+        .lp-tile-card-img { width:100%; height:auto; display:block; }
+        .lp-tile-card-body { padding:14px 16px 16px; }
+
+        /* Masonry */
+        .lp-tile-masonry { padding:16px; }
+        .lp-tile-masonry-text { margin-bottom:10px; }
+        .lp-tile-masonry-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .lp-tile-masonry-block { border-radius:6px; overflow:hidden; min-height:80px; background:rgba(52,152,219,0.05); }
+        .lp-tile-masonry-img { width:100%; height:100%; display:block; object-fit:contain; }
+        .lp-tile-masonry-block.tall { grid-row:span 2; min-height:168px; }
+        .lp-tile-masonry-block.wide { grid-column:1 / -1; min-height:80px; }
+
+        /* Hero */
+        .lp-tile-hero { position:relative; min-height:200px; background:var(--primary); display:flex; align-items:flex-end; overflow:hidden; }
+        .lp-tile-hero-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+        .lp-tile-hero-overlay { position:relative; z-index:1; width:100%; padding:20px 24px; background:linear-gradient(transparent,rgba(0,0,0,0.7)); color:white; }
+        .lp-tile-hero-overlay h4 { color:white; }
+        .lp-tile-hero-overlay p { color:rgba(255,255,255,0.85); }
+
+        /* Flex */
+        .lp-tile-flex { padding:16px; }
+        .lp-tile-flex-items { display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+        .lp-tile-flex-item { flex:1; min-width:100px; }
+        .lp-tile-flex-img { }
+        .lp-tile-flex-img-src { width:100%; height:auto; border-radius:6px; display:block; }
+        .lp-tile-flex-item p { font-size:0.78rem; }
+
+        /* Editorial */
+        .lp-tile-editorial { padding:16px; }
+        .lp-tile-editorial-lead { display:flex; gap:14px; align-items:flex-start; margin-bottom:10px; }
+        .lp-tile-editorial-img { width:80px; height:auto; border-radius:8px; flex-shrink:0; display:block; }
+        .lp-tile-editorial-text { margin-bottom:10px !important; }
+        .lp-tile-editorial-imgs { display:flex; gap:8px; }
+        .lp-tile-editorial-thumb { flex:1; height:auto; border-radius:6px; display:block; }
+
+        .lp-why-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:20px; }
+        .lp-why-card { text-align:center; padding:32px 20px; background:white; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,0.04); border:1px solid var(--border); }
+        .lp-why-card i { font-size:2rem; color:var(--secondary); margin-bottom:12px; width:56px; height:56px; background:rgba(52,152,219,0.1); display:flex; align-items:center; justify-content:center; border-radius:50%; margin:0 auto 12px; }
+        .lp-why-card h4 { font-size:1rem; font-weight:600; }
+        .lp-why-card p { font-size:0.85rem; color:var(--text-light); margin:6px 0 0; }
+
+        .lp-approach { background:var(--primary); color:white; }
+        .lp-approach .lp-section-title { color:white; }
+        .lp-approach .lp-section-subtitle { color:rgba(255,255,255,0.8); }
+        .lp-approach-text { max-width:800px; margin:0 auto; text-align:center; font-size:1.1rem; line-height:2; opacity:0.95; }
+
+        .lp-cta { background:linear-gradient(135deg, var(--primary-light), var(--primary)); color:white; text-align:center; padding:80px 24px; }
+        .lp-cta h2 { font-family:'Playfair Display',serif; font-size:2.2rem; margin-bottom:16px; }
+        .lp-cta p { font-size:1.1rem; opacity:0.9; max-width:600px; margin:0 auto 24px; line-height:1.7; }
+
+        .lp-faq { }
+        .lp-faq-grid { max-width:800px; margin:0 auto; }
+        .lp-faq-item { border:1px solid var(--border); border-radius:10px; margin-bottom:10px; overflow:hidden; }
+        .lp-faq-q { padding:16px 20px; background:white; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:0.95rem; }
+        .lp-faq-q i { transition:transform 0.3s; color:var(--text-light); }
+        .lp-faq-item.open .lp-faq-q i { transform:rotate(180deg); }
+        .lp-faq-a { padding:0 20px; max-height:0; overflow:hidden; transition:all 0.3s; color:var(--text-secondary); font-size:0.9rem; line-height:1.7; }
+        .lp-faq-item.open .lp-faq-a { padding:0 20px 16px; max-height:500px; }
+
+        .lp-footer { background:var(--primary); color:rgba(255,255,255,0.8); padding:60px 24px 20px; }
+        .lp-footer-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:32px; max-width:1200px; margin:0 auto; }
+        .lp-footer h4 { color:white; font-size:1rem; margin-bottom:16px; font-weight:600; }
+        .lp-footer ul { list-style:none; padding:0; margin:0; }
+        .lp-footer ul li { margin-bottom:8px; }
+        .lp-footer ul li a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:0.88rem; transition:color 0.2s; }
+        .lp-footer ul li a:hover { color:white; }
+        .lp-footer-bottom { max-width:1200px; margin:40px auto 0; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1); display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; flex-wrap:wrap; gap:12px; }
+        .lp-footer-bottom a { color:var(--secondary); text-decoration:none; }
+
+        .modal-overlay.active { display:flex; }
+        #auth-modal .modal { max-width:440px; }
+        #auth-modal .auth-tabs { display:flex; gap:0; margin-bottom:24px; background:var(--background); border-radius:8px; padding:4px; }
+        #auth-modal .auth-tabs button { flex:1; padding:10px; border:none; background:transparent; font-weight:600; font-size:0.9rem; border-radius:6px; cursor:pointer; color:var(--text-secondary); }
+        #auth-modal .auth-tabs button.active { background:white; color:var(--primary); box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+        #auth-modal .auth-form.hidden { display:none; }
+
+        .service-category-label { grid-column:1/-1; font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--primary); margin:24px 0 8px; padding-bottom:8px; border-bottom:2px solid var(--secondary); }
+
+        @media(max-width:900px) {
+            .lp-hero-inner { grid-template-columns:1fr; }
+            .lp-hero-text h1 { font-size:2.2rem; }
+            .lp-about-grid { grid-template-columns:1fr; }
+            .lp-nav-links { display:none; position:absolute; top:68px; left:0; right:0; background:var(--primary); flex-direction:column; padding:16px; border-bottom:1px solid rgba(255,255,255,0.1); }
+            .lp-nav-links.show { display:flex; }
+            .lp-mobile-toggle { display:block; }
+            .lp-footer-bottom { flex-direction:column; text-align:center; }
+            .lp-nav-links .lang-switcher { margin-left:4px; }
+            .lp-nav-links .lang-switcher select { background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:6px 10px;font-size:0.82rem;cursor:pointer;outline:none; }
+            .lp-nav-links .lang-switcher select option { background:#1e3a5f;color:white; }
+            .lp-nav-links .lang-switcher { width:auto; }
+            .lp-nav-links .lang-switcher select { width:auto; }
+        }
+    </style>
+</head>
+<body style="padding-top:0;">
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav class="lp-nav">
+    <a href="#" class="lp-nav-logo">
+        <i class="fas fa-user-md"></i>
+        <span>Dr. Karve's Clinic</span>
+    </a>
+    <button class="lp-mobile-toggle" onclick="document.querySelector('.lp-nav-links').classList.toggle('show')"><i class="fas fa-bars"></i></button>
+    <ul class="lp-nav-links">
+        <li><a href="#" data-i18n="nav_home" onclick="document.getElementById('lp-hero').scrollIntoView({behavior:'smooth'});return false;">Home</a></li>
+        <li><a href="#" data-i18n="nav_about" onclick="document.getElementById('lp-about').scrollIntoView({behavior:'smooth'});return false;">About Us</a></li>
+        <li><a href="#" data-i18n="nav_services" onclick="document.getElementById('lp-services').scrollIntoView({behavior:'smooth'});return false;">Our Services</a></li>
+        <li><a href="#" data-i18n="nav_why" onclick="document.getElementById('lp-why').scrollIntoView({behavior:'smooth'});return false;">Why Choose Us</a></li>
+        <li><a href="#" data-i18n="nav_faq" onclick="document.getElementById('lp-faq').scrollIntoView({behavior:'smooth'});return false;">FAQ</a></li>
+        <li><a href="#" data-i18n="nav_contact" onclick="document.getElementById('lp-contact').scrollIntoView({behavior:'smooth'});return false;">Contact</a></li>
+        <li><a href="#" class="cta-btn" onclick="openAuthModal();return false;"><i class="fas fa-calendar-check"></i> <span data-i18n="book_btn">Book Appointment</span></a></li>
+        <li class="lang-switcher" style="display:flex;align-items:center;">
+            <select onchange="switchLanguage(this.value)" style="background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:6px 10px;font-size:0.82rem;cursor:pointer;outline:none;">
+                <option value="en">EN</option>
+                <option value="hi">हिन्दी</option>
+                <option value="mr">मराठी</option>
+            </select>
+        </li>
+    </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="lp-hero" id="lp-hero">
+    <div class="lp-hero-inner">
+        <div class="lp-hero-text">
+            <h1><span data-i18n="hero_title_1">Your</span> <span data-i18n="hero_title_2" style="color:var(--secondary)">Mental Health</span> <span data-i18n="hero_title_3">Matters</span></h1>
+            <p data-i18n="hero_sub_1">Compassionate psychiatric care and professional counseling to help you regain emotional balance, inner peace, confidence, and a healthier outlook toward life.</p>
+            <p data-i18n="hero_sub_2">We provide confidential, evidence-based mental health support for children, teenagers, adults, couples, families, and senior citizens in a safe and caring environment.</p>
+            <div class="lp-hero-tagline"><i class="fas fa-heart" style="color:var(--secondary);margin-right:8px;"></i> <span data-i18n="hero_tagline">Professional Care. Compassionate Listening. Positive Healing.</span></div>
+        </div>
+        <div class="lp-auth-card">
+            <div class="auth-tabs">
+                <button class="active" data-tab="login" onclick="switchTab('login')" data-i18n="auth_login">Login</button>
+                <button data-tab="signup" onclick="switchTab('signup')" data-i18n="auth_signup">Patient Sign Up</button>
+            </div>
+            <div id="login-form" class="auth-form">
+                <div class="alert alert-error hidden" id="login-error"></div>
+                <div class="form-group">
+                    <label for="login-email" data-i18n="auth_email">Email Address</label>
+                    <input type="email" id="login-email" data-i18n="auth_email_placeholder" data-i18n-target="placeholder" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password" data-i18n="auth_password">Password</label>
+                    <input type="password" id="login-password" data-i18n="auth_password_placeholder" data-i18n-target="placeholder" placeholder="Enter your password" required>
+                </div>
+                <button class="btn btn-primary" onclick="handleLogin()" style="width:100%;"><i class="fas fa-sign-in-alt"></i> <span data-i18n="auth_login">Login</span></button>
+                <div class="auth-footer" style="margin-top:12px;text-align:center;font-size:0.85rem;">
+                    <a href="#" data-i18n="hero_forgot_pwd">Forgot Password?</a>
+                </div>
+            </div>
+            <div id="signup-form" class="auth-form hidden">
+                <div class="alert alert-error hidden" id="signup-error"></div>
+                <div class="alert alert-success hidden" id="signup-success"></div>
+                <div class="form-group">
+                    <label for="signup-name" data-i18n="auth_full_name">Full Name</label>
+                    <input type="text" id="signup-name" data-i18n="auth_name_placeholder" data-i18n-target="placeholder" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-phone" data-i18n="auth_phone">Phone Number</label>
+                    <input type="tel" id="signup-phone" data-i18n="auth_phone_placeholder" data-i18n-target="placeholder" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email" data-i18n="auth_email">Email Address</label>
+                    <input type="email" id="signup-email" data-i18n="auth_email_placeholder" data-i18n-target="placeholder" placeholder="Enter your email" required>
+                </div>
+                    <div id="otp-section" class="hidden">
+                    <div class="form-group">
+                        <label data-i18n="auth_otp_title">Enter OTP sent to your email</label>
+                        <div class="otp-input-container">
+                            <input type="text" class="otp-input" maxlength="1" data-index="0">
+                            <input type="text" class="otp-input" maxlength="1" data-index="1">
+                            <input type="text" class="otp-input" maxlength="1" data-index="2">
+                            <input type="text" class="otp-input" maxlength="1" data-index="3">
+                            <input type="text" class="otp-input" maxlength="1" data-index="4">
+                            <input type="text" class="otp-input" maxlength="1" data-index="5">
+                        </div>
+                        <p class="timer"><span data-i18n="auth_otp_expires">OTP expires in</span> <span id="otp-timer">10:00</span></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password" data-i18n="auth_create_password">Create Password</label>
+                        <input type="password" id="signup-password" placeholder="Create a password">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm-password" data-i18n="auth_confirm_password">Confirm Password</label>
+                        <input type="password" id="signup-confirm-password" placeholder="Confirm your password">
+                    </div>
+                    <button class="btn btn-secondary mb-2" onclick="verifyOtpAndSignup()" style="width:100%;"><i class="fas fa-check"></i> <span data-i18n="auth_verify_complete">Verify & Complete Registration</span></button>
+                </div>
+                <button class="btn btn-primary" id="send-otp-btn" onclick="sendOtp()" style="width:100%;"><i class="fas fa-paper-plane"></i> <span data-i18n="auth_send_otp">Send OTP</span></button>
+                <div class="auth-footer" style="margin-top:12px;text-align:center;font-size:0.85rem;">
+                    <span data-i18n="hero_already_account">Already have an account?</span> <a href="#" onclick="switchTab('login')" data-i18n="auth_login">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="lp-section" id="lp-about">
+    <div class="lp-container">
+        <h2 class="lp-section-title" data-i18n="about_title">About the Clinic</h2>
+        <div class="lp-about-grid">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80" alt="Professional psychiatric counseling" class="lp-about-img" loading="lazy">
+            <div class="lp-about-text">
+                <p data-i18n="about_p1">Our clinic is dedicated to supporting emotional wellness and mental health through professional psychiatric consultation, counseling, therapy, and holistic healing approaches. We understand that every individual experiences emotional challenges differently, and our goal is to provide personalized care with empathy, confidentiality, and clinical expertise.</p>
+                <p data-i18n="about_p2">Whether you are struggling with stress, anxiety, depression, relationship challenges, addiction, emotional trauma, or behavioral concerns, we are here to help you take the first step toward healing.</p>
+                <p style="font-weight:600;color:var(--primary);"><i class="fas fa-quote-left" style="color:var(--secondary);margin-right:8px;"></i><span data-i18n="about_quote">Your well-being is our priority. Every journey toward healing begins with a single step — and we are honored to walk alongside you.</span></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="lp-section lp-services" id="lp-services">
+    <div class="lp-container">
+        <h2 class="lp-section-title" data-i18n="services_title">Our Services</h2>
+        <p class="lp-section-subtitle" data-i18n="services_subtitle">Comprehensive psychiatric and mental health services tailored to your unique needs — from initial consultation to ongoing therapeutic support.</p>
+        <div class="lp-services-grid" id="services-grid"></div>
+    </div>
+</section>
+
+<!-- ═══ WHY CHOOSE US ═══ -->
+<section class="lp-section" id="lp-why">
+    <div class="lp-container">
+        <h2 class="lp-section-title" data-i18n="why_title">Why Choose Us</h2>
+        <p class="lp-section-subtitle" data-i18n="why_subtitle">We are committed to providing the highest standard of psychiatric care in a compassionate, confidential, and supportive environment.</p>
+        <div class="lp-why-grid">
+            <div class="lp-why-card"><i class="fas fa-user-md"></i><h4 data-i18n="why_experienced">Experienced Professionals</h4><p data-i18n="why_experienced_desc">Qualified psychiatric experts with years of clinical experience</p></div>
+            <div class="lp-why-card"><i class="fas fa-lock"></i><h4 data-i18n="why_confidential">100% Confidential</h4><p data-i18n="why_confidential_desc">Your privacy is protected with strict ethical standards</p></div>
+            <div class="lp-why-card"><i class="fas fa-user-friends"></i><h4 data-i18n="why_patient_focused">Patient-Focused Care</h4><p data-i18n="why_patient_focused_desc">Personalized treatment plans designed for your unique needs</p></div>
+            <div class="lp-why-card"><i class="fas fa-child"></i><h4 data-i18n="why_all_ages">All Age Groups</h4><p data-i18n="why_all_ages_desc">Care for children, teens, adults, couples, families & seniors</p></div>
+            <div class="lp-why-card"><i class="fas fa-flask"></i><h4 data-i18n="why_evidence">Evidence-Based Therapy</h4><p data-i18n="why_evidence_desc">Scientifically proven therapeutic approaches for lasting results</p></div>
+            <div class="lp-why-card"><i class="fas fa-hospital"></i><h4 data-i18n="why_safe">Safe Environment</h4><p data-i18n="why_safe_desc">A warm, non-judgmental space for healing and growth</p></div>
+            <div class="lp-why-card"><i class="fas fa-laptop"></i><h4 data-i18n="why_online">Online & In-Person</h4><p data-i18n="why_online_desc">Flexible consultation options to suit your lifestyle</p></div>
+            <div class="lp-why-card"><i class="fas fa-hand-holding-heart"></i><h4 data-i18n="why_compassion">Compassionate Care</h4><p data-i18n="why_compassion_desc">Empathy, respect, and dignity in every interaction</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ APPROACH ═══ -->
+<section class="lp-section lp-approach">
+    <div class="lp-container">
+        <h2 class="lp-section-title" data-i18n="approach_title">Our Approach</h2>
+        <p class="lp-section-subtitle" data-i18n="approach_subtitle">Healing begins with understanding, trust, and compassionate listening.</p>
+        <div class="lp-approach-text">
+            <p data-i18n="approach_p1">Our treatment approach combines professional psychiatric expertise with emotional support, counseling, and scientifically proven therapies to help patients achieve long-term emotional wellness. We believe in treating the whole person — not just the symptoms — by addressing emotional, psychological, and behavioral aspects of mental health.</p>
+            <p style="margin-top:16px;font-style:italic;opacity:0.85;" data-i18n="approach_p2">Every individual's journey is unique, and we tailor our approach to meet you where you are.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="lp-section" id="lp-faq">
+    <div class="lp-container">
+        <h2 class="lp-section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+        <p class="lp-section-subtitle" data-i18n="faq_subtitle">Common questions about our psychiatric services and what to expect during your visit.</p>
+        <div class="lp-faq-grid" id="faq-grid"></div>
+    </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="lp-cta">
+    <h2 data-i18n="cta_title">Take the First Step Toward Better Mental Health</h2>
+    <p data-i18n="cta_sub">You do not have to face emotional challenges alone. Professional help and compassionate support are available.</p>
+    <p style="font-size:1.3rem;font-weight:600;margin-bottom:24px;" data-i18n="cta_tagline">Your Mind Deserves Care. Your Life Deserves Peace.</p>
+    <button class="btn btn-lg" style="background:white;color:var(--primary);font-weight:700;" onclick="openAuthModal()"><i class="fas fa-calendar-check"></i> <span data-i18n="cta_button">Book Your Confidential Consultation</span></button>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+    <footer class="lp-footer" id="lp-contact">
+        <div class="lp-footer-grid">
+            <div>
+                <h4 id="footer-clinic-name"><i class="fas fa-user-md" style="margin-right:8px;"></i> Dr. Karve's Clinic</h4>
+                <p style="font-size:0.85rem;line-height:1.6;margin-bottom:12px;">Professional psychiatric care and counseling services for individuals, couples, families, and seniors.</p>
+                <p style="font-size:0.85rem;" id="footer-email"><i class="fas fa-envelope" style="margin-right:6px;"></i> udaykarve@gmail.com</p>
+                <p style="font-size:0.85rem;" id="footer-phone"><i class="fas fa-phone" style="margin-right:6px;"></i></p>
+                <div id="footer-social" style="margin-top:12px;display:flex;gap:10px;font-size:1.2rem;"></div>
+            </div>
+        <div>
+            <h4 data-i18n="footer_quick_links">Quick Links</h4>
+            <ul>
+                <li><a href="#" data-i18n="nav_home" onclick="document.getElementById('lp-hero').scrollIntoView({behavior:'smooth'});return false;">Home</a></li>
+                <li><a href="#" data-i18n="nav_about" onclick="document.getElementById('lp-about').scrollIntoView({behavior:'smooth'});return false;">About Us</a></li>
+                <li><a href="#" data-i18n="nav_services" onclick="document.getElementById('lp-services').scrollIntoView({behavior:'smooth'});return false;">Our Services</a></li>
+                <li><a href="#" data-i18n="book_btn" onclick="openAuthModal();return false;">Book Appointment</a></li>
+                <li><a href="#" data-i18n="nav_why" onclick="document.getElementById('lp-why').scrollIntoView({behavior:'smooth'});return false;">Why Choose Us</a></li>
+                <li><a href="#" data-i18n="nav_faq" onclick="document.getElementById('lp-faq').scrollIntoView({behavior:'smooth'});return false;">FAQ</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 data-i18n="footer_services">Our Services</h4>
+            <ul>
+                <li><a href="#" onclick="scrollToService('Psychiatric Consultation');return false;">Psychiatric Consultation</a></li>
+                <li><a href="#" onclick="scrollToService('Depression Treatment');return false;">Depression Treatment</a></li>
+                <li><a href="#" onclick="scrollToService('Anxiety Disorder Treatment');return false;">Anxiety Treatment</a></li>
+                <li><a href="#" onclick="scrollToService('Parenting Guidance Counseling');return false;">Parenting Guidance</a></li>
+                <li><a href="#" onclick="scrollToService('Child Psychiatry Services');return false;">Child Psychiatry</a></li>
+                <li><a href="#" onclick="scrollToService('Online Counseling & Telepsychiatry');return false;">Online Counseling</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 data-i18n="footer_location">Our Location</h4>
+            <p style="font-size:0.85rem;line-height:1.7;" id="footer-address"><i class="fas fa-map-marker-alt" style="margin-right:6px;"></i></p>
+        </div>
+    </div>
+    <div class="lp-footer-bottom">
+        <span>&copy; 2026 <span data-i18n="site_title">Dr. Karve's Psychiatric Clinic</span>. <span data-i18n="footer_rights">All rights reserved.</span></span>
+        <span><span data-i18n="footer_maintained">Website maintained by</span> <a href="https://karveweb.solutions/" target="_blank" rel="noopener">KWS</a></span>
+    </div>
+</footer>
+
+<!-- ═══ AUTH MODAL ═══ -->
+<div class="modal-overlay" id="auth-modal">
+    <div class="modal" style="max-width:440px;">
+        <div class="modal-header">
+            <h3 class="modal-title" data-i18n="booking_title">Book Appointment</h3>
+            <button class="modal-close" onclick="closeModal('auth-modal')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="auth-tabs">
+                <button class="active" data-tab="modal-login" onclick="switchModalTab('login')" data-i18n="auth_login">Login</button>
+                <button data-tab="modal-signup" onclick="switchModalTab('signup')" data-i18n="auth_signup">Patient Sign Up</button>
+            </div>
+            <div id="modal-login-form" class="auth-form">
+                <div class="alert alert-error hidden" id="modal-login-error"></div>
+                <div class="form-group">
+                    <label for="modal-login-email" data-i18n="auth_email">Email Address</label>
+                    <input type="email" id="modal-login-email" data-i18n="auth_email_placeholder" data-i18n-target="placeholder" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="modal-login-password" data-i18n="auth_password">Password</label>
+                    <input type="password" id="modal-login-password" data-i18n="auth_password_placeholder" data-i18n-target="placeholder" placeholder="Enter your password" required>
+                </div>
+                <button class="btn btn-primary" onclick="handleModalLogin()" style="width:100%;"><i class="fas fa-sign-in-alt"></i> <span data-i18n="auth_login">Login</span></button>
+            </div>
+            <div id="modal-signup-form" class="auth-form hidden">
+                <div class="alert alert-error hidden" id="modal-signup-error"></div>
+                <div class="alert alert-success hidden" id="modal-signup-success"></div>
+                <div class="form-group">
+                    <label for="modal-signup-name" data-i18n="auth_full_name">Full Name</label>
+                    <input type="text" id="modal-signup-name" data-i18n="auth_name_placeholder" data-i18n-target="placeholder" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="modal-signup-phone" data-i18n="auth_phone">Phone Number</label>
+                    <input type="tel" id="modal-signup-phone" data-i18n="auth_phone_placeholder" data-i18n-target="placeholder" placeholder="Enter phone number">
+                </div>
+                <div class="form-group">
+                    <label for="modal-signup-email" data-i18n="auth_email">Email Address</label>
+                    <input type="email" id="modal-signup-email" data-i18n="auth_email_placeholder" data-i18n-target="placeholder" placeholder="Enter your email">
+                </div>
+                <div id="modal-otp-section" class="hidden">
+                    <div class="form-group">
+                        <label data-i18n="auth_otp_title">Enter OTP</label>
+                        <div class="otp-input-container" id="modal-otp-container">
+                            <input type="text" class="otp-input" maxlength="1" data-index="0">
+                            <input type="text" class="otp-input" maxlength="1" data-index="1">
+                            <input type="text" class="otp-input" maxlength="1" data-index="2">
+                            <input type="text" class="otp-input" maxlength="1" data-index="3">
+                            <input type="text" class="otp-input" maxlength="1" data-index="4">
+                            <input type="text" class="otp-input" maxlength="1" data-index="5">
+                        </div>
+                        <p class="timer"><span data-i18n="auth_otp_expires">OTP expires in</span> <span id="modal-otp-timer">10:00</span></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-signup-password" data-i18n="auth_create_password">Create Password</label>
+                        <input type="password" id="modal-signup-password" placeholder="Create a password">
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-signup-confirm-password" data-i18n="auth_confirm_password">Confirm Password</label>
+                        <input type="password" id="modal-signup-confirm-password" placeholder="Confirm password">
+                    </div>
+                    <button class="btn btn-secondary mb-2" onclick="verifyModalOtpAndSignup()" style="width:100%;"><i class="fas fa-check"></i> <span data-i18n="auth_verify_complete">Verify & Complete</span></button>
+                </div>
+                <button class="btn btn-primary" id="modal-send-otp-btn" onclick="sendModalOtp()" style="width:100%;"><i class="fas fa-paper-plane"></i> <span data-i18n="auth_send_otp">Send OTP</span></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/auth.js"></script>
+<script>
+/* ═══════════════════ SERVICES DATA ═══════════════════ */
+let servicesData = [];
+
+/* ═══════════════════ FAQ DATA ═══════════════════ */
+const faqData = [
+    { q:"What should I expect during my first visit?", a:"Your first visit will include a comprehensive evaluation where we discuss your concerns, medical history, and treatment goals. This helps us create a personalized care plan tailored to your needs. Sessions are confidential and typically last 45-60 minutes." },
+    { q:"Do I need a referral to book an appointment?", a:"No referral is needed. You can directly book an appointment with us. We welcome self-referrals as well as referrals from physicians, family members, or other healthcare providers." },
+    { q:"Are my sessions confidential?", a:"Absolutely. We follow strict ethical and legal standards of confidentiality. Your personal information and session details are protected and will not be shared without your written consent, except where required by law." },
+    { q:"Do you offer online counseling sessions?", a:"Yes, we provide secure and confidential telepsychiatry/online counseling services. You can have your session from the comfort of your home via video consultation." },
+    { q:"How long does each therapy session last?", a:"Initial consultation sessions typically last 60 minutes. Follow-up therapy sessions are usually 45-50 minutes. The duration may vary based on the type of therapy and individual needs." },
+    { q:"What age groups do you treat?", a:"We provide psychiatric care and counseling for all age groups including children, teenagers, adults, couples, families, and senior citizens." },
+    { q:"How many sessions will I need?", a:"The number of sessions varies based on individual needs and the nature of concerns. Some individuals benefit from short-term therapy (6-12 sessions), while others may require longer-term support. We will discuss this during your initial evaluation." },
+    { q:"What payment options are available?", a:"Please contact us directly to discuss consultation fees and payment options. We strive to make mental health care accessible and transparent." },
+    { q:"Can I book an appointment for a family member?", a:"Yes, you can book an appointment on behalf of a family member. Please provide their relevant details during booking. For minors, parental or guardian consent is required." }
+];
+
+/* ═══════════════════ RENDER SERVICES ═══════════════════ */
+let servicesCategories = [];
+let servicesItems = [];
+
+function pickIcon(cat) {
+    const icons = {
+        "consultation":"fa-stethoscope","mood":"fa-heartbeat","therapy":"fa-comments",
+        "trauma":"fa-shield-alt","child":"fa-child","relationship":"fa-users",
+        "addiction":"fa-hand-holding-heart","sleep":"fa-moon","specialized":"fa-star"
+    };
+    const lower = cat.toLowerCase();
+    for (const [key, icon] of Object.entries(icons)) {
+        if (lower.includes(key)) return icon;
+    }
+    return "fa-briefcase";
+}
+
+function renderTile(item, icon) {
+    const layout = item.layout || 'vertical';
+    const img1 = item.image ? item.image : null;
+    const img2 = item.image2 ? item.image2 : null;
+    const img3 = item.image3 ? item.image3 : null;
+    const title = escapeHtml(item.title);
+    const content = escapeHtml(item.content || '');
+    const hasImgs = img1 || img2 || img3;
+
+    function imgTag(src, cls) {
+        return src ? `<img src="${src}" alt="" class="${cls}" loading="lazy">` : '';
+    }
+
+    switch (layout) {
+        case 'two-column':
+            return `<div class="lp-tile lp-tile-two-col">
+                <div class="lp-tile-img">${img1 ? imgTag(img1, 'lp-tile-img-src') : `<div class="lp-tile-img-icon"><i class="fas ${icon}"></i></div>`}</div>
+                <div class="lp-tile-text"><h4>${title}</h4><p>${content}</p></div>
+            </div>`;
+
+        case 'alternating':
+            return `<div class="lp-tile lp-tile-alternating">
+                <div class="lp-tile-text"><h4>${title}</h4><p>${content}</p></div>
+                <div class="lp-tile-img">${img1 ? imgTag(img1, 'lp-tile-img-src') : `<div class="lp-tile-img-icon"><i class="fas ${icon}"></i></div>`}</div>
+            </div>`;
+
+        case 'grid':
+            return `<div class="lp-tile lp-tile-grid">
+                <h4 class="lp-tile-grid-title">${title}</h4>
+                <div class="lp-tile-grid-blocks">
+                    <div class="lp-tile-grid-block">${img1 ? imgTag(img1, 'lp-tile-grid-img') : ''}<p>${content}</p></div>
+                    ${img2 ? `<div class="lp-tile-grid-block">${imgTag(img2, 'lp-tile-grid-img')}</div>` : ''}
+                    ${img3 ? `<div class="lp-tile-grid-block">${imgTag(img3, 'lp-tile-grid-img')}</div>` : ''}
+                </div>
+            </div>`;
+
+        case 'zigzag':
+            return `<div class="lp-tile lp-tile-zigzag">
+                <h4>${title}</h4>
+                ${[
+                    [img1, content],
+                    [img2, ''],
+                    [img3, '']
+                ].filter(p => p[0] || p[1]).map((pair, i) =>
+                    `<div class="lp-tile-zigzag-row ${i % 2 ? 'reverse' : ''}">
+                        ${pair[0] ? `<div class="lp-tile-zigzag-img">${imgTag(pair[0], 'lp-tile-zigzag-img-src')}</div>` : ''}
+                        ${pair[1] ? `<div class="lp-tile-zigzag-text"><p>${pair[1]}</p></div>` : ''}
+                    </div>`
+                ).join('')}
+            </div>`;
+
+        case 'card':
+            return `<div class="lp-tile lp-tile-card">
+                ${img1 ? imgTag(img1, 'lp-tile-card-img') : ''}
+                <div class="lp-tile-card-body">
+                    <h4>${title}</h4>
+                    <p>${content}</p>
+                </div>
+            </div>`;
+
+        case 'masonry':
+            const blocks = [];
+            if (img1) blocks.push(`<div class="lp-tile-masonry-block tall">${imgTag(img1, 'lp-tile-masonry-img')}</div>`);
+            if (img2) blocks.push(`<div class="lp-tile-masonry-block">${imgTag(img2, 'lp-tile-masonry-img')}</div>`);
+            if (img3) blocks.push(`<div class="lp-tile-masonry-block wide">${imgTag(img3, 'lp-tile-masonry-img')}</div>`);
+            return `<div class="lp-tile lp-tile-masonry">
+                <div class="lp-tile-masonry-text"><h4>${title}</h4><p>${content}</p></div>
+                <div class="lp-tile-masonry-grid">${blocks.join('')}</div>
+            </div>`;
+
+        case 'hero':
+            return `<div class="lp-tile lp-tile-hero">
+                ${img1 ? imgTag(img1, 'lp-tile-hero-img') : ''}
+                <div class="lp-tile-hero-overlay">
+                    <h4>${title}</h4>
+                    <p>${content}</p>
+                </div>
+            </div>`;
+
+        case 'flex':
+            return `<div class="lp-tile lp-tile-flex">
+                <div class="lp-tile-flex-items">
+                    ${[[img1, content],[img2,''],[img3,'']].filter(p=>p[0]||p[1]).map(p =>
+                        `<div class="lp-tile-flex-item">
+                            ${p[0] ? `<div class="lp-tile-flex-img">${imgTag(p[0], 'lp-tile-flex-img-src')}</div>` : ''}
+                            ${p[1] ? `<p>${p[1]}</p>` : ''}
+                        </div>`
+                    ).join('')}
+                </div>
+                <h4>${title}</h4>
+            </div>`;
+
+        case 'editorial':
+            return `<div class="lp-tile lp-tile-editorial">
+                <div class="lp-tile-editorial-lead">
+                    ${img1 ? imgTag(img1, 'lp-tile-editorial-img') : ''}
+                    <h4>${title}</h4>
+                </div>
+                <p class="lp-tile-editorial-text">${content}</p>
+                ${img2 || img3 ? `<div class="lp-tile-editorial-imgs">${[img2, img3].filter(Boolean).map(i => imgTag(i, 'lp-tile-editorial-thumb')).join('')}</div>` : ''}
+            </div>`;
+
+        default: // vertical
+            const imgHtmlV = img1
+                ? `<div class="lp-tile-img">${imgTag(img1, 'lp-tile-img-src')}</div>`
+                : `<div class="lp-tile-img lp-tile-img-icon"><i class="fas ${icon}"></i></div>`;
+            return `<div class="lp-tile lp-tile-vertical">
+                ${imgHtmlV}
+                <div class="lp-tile-text"><h4>${title}</h4><p>${content}</p></div>
+            </div>`;
+    }
+}
+
+function renderServices() {
+    const grid = document.getElementById('services-grid');
+    const groups = {};
+    servicesItems.forEach(item => {
+        const cid = item.category_id;
+        if (!groups[cid]) groups[cid] = [];
+        groups[cid].push(item);
+    });
+    let html = '';
+    servicesCategories.forEach(c => {
+        const items = groups[c.id] || [];
+        const icon = pickIcon(c.name);
+        const catId = 'svc-' + c.name.replace(/\s+/g,'-');
+        const count = Math.min(items.length, 4);
+        html += `<div class="service-category-label" id="${catId}"><i class="fas ${icon}" style="margin-right:8px;"></i>${escapeHtml(c.name)}</div>`;
+        html += `<div class="lp-tiles-grid cols-${count}">`;
+        items.forEach(s => {
+            html += renderTile(s, icon);
+        });
+        html += `</div>`;
+    });
+    grid.innerHTML = html;
+}
+
+function scrollToService(name) {
+    let match = servicesItems.find(i => i.title === name || i.title.includes(name) || name.includes(i.title));
+    if (!match) {
+        match = servicesCategories.find(c => c.name === name || c.name.includes(name) || name.includes(c.name));
+        if (match) {
+            const id = 'svc-' + match.name.replace(/\s+/g, '-');
+            document.getElementById('lp-services').scrollIntoView({behavior:'smooth'});
+            setTimeout(() => document.getElementById(id)?.scrollIntoView({behavior:'smooth', block:'center'}), 500);
+        }
+        return;
+    }
+    const cat = servicesCategories.find(c => c.id == match.category_id);
+    if (cat) {
+        const id = 'svc-' + cat.name.replace(/\s+/g, '-');
+        document.getElementById('lp-services').scrollIntoView({behavior:'smooth'});
+        setTimeout(() => document.getElementById(id)?.scrollIntoView({behavior:'smooth', block:'center'}), 500);
+    }
+}
+
+async function loadServices() {
+    try {
+        const [catRes, svcRes] = await Promise.all([
+            fetch('api/categories.php?front=1'),
+            fetch('api/services.php')
+        ]);
+        servicesCategories = await catRes.json();
+        servicesItems = await svcRes.json();
+        if (!Array.isArray(servicesCategories)) servicesCategories = [];
+        if (!Array.isArray(servicesItems)) servicesItems = [];
+    } catch(_) {
+        servicesCategories = [];
+        servicesItems = [];
+    }
+    renderServices();
+}
+
+function escapeHtml(str) {
+    if (!str) return '';
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+}
+
+/* ═══════════════════ RENDER FAQ ═══════════════════ */
+function renderFAQs() {
+    const grid = document.getElementById('faq-grid');
+    grid.innerHTML = faqData.map((f, i) => `
+        <div class="lp-faq-item">
+            <div class="lp-faq-q" onclick="toggleFAQ(this)">
+                <span>${f.q}</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="lp-faq-a">${f.a}</div>
+        </div>
+    `).join('');
+}
+
+function toggleFAQ(el) {
+    el.parentElement.classList.toggle('open');
+}
+
+/* ═══════════════════ MODAL AUTH FUNCTIONS ═══════════════════ */
+let modalIsLogin = true;
+let modalEmail = '';
+let modalOtpTimer = null;
+let modalOtpSeconds = 600;
+
+function openAuthModal() {
+    document.getElementById('auth-modal').classList.add('active');
+    switchModalTab('login');
+}
+
+function switchModalTab(tab) {
+    modalIsLogin = tab === 'login';
+    document.querySelectorAll('#auth-modal .auth-tabs button').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === 'modal-' + tab);
+    });
+    document.getElementById('modal-login-form').classList.toggle('hidden', !modalIsLogin);
+    document.getElementById('modal-signup-form').classList.toggle('hidden', modalIsLogin);
+}
+
+async function handleModalLogin() {
+    const email = document.getElementById('modal-login-email').value.trim();
+    const password = document.getElementById('modal-login-password').value;
+    const errorEl = document.getElementById('modal-login-error');
+    if (!email || !password) { errorEl.textContent = 'Please enter email and password'; errorEl.classList.remove('hidden'); setTimeout(()=>errorEl.classList.add('hidden'),5000); return; }
+    try {
+        const res = await fetch(API_URL + 'login.php', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email,password}) });
+        const data = await res.json();
+        if (res.ok && data.message === 'Login successful') {
+            localStorage.setItem('user', JSON.stringify(data));
+            window.location.href = data.user_type === 'admin' || data.user_type === 'superuser' ? 'dashboard.html' : 'book.html';
+        } else {
+            errorEl.textContent = data.message || 'Login failed'; errorEl.classList.remove('hidden'); setTimeout(()=>errorEl.classList.add('hidden'),5000);
+        }
+    } catch(_) { errorEl.textContent = 'Network error'; errorEl.classList.remove('hidden'); setTimeout(()=>errorEl.classList.add('hidden'),5000); }
+}
+
+async function sendModalOtp() {
+    const name = document.getElementById('modal-signup-name').value.trim();
+    const phone = document.getElementById('modal-signup-phone').value.trim();
+    const email = document.getElementById('modal-signup-email').value.trim();
+    const errorEl = document.getElementById('modal-signup-error');
+    const successEl = document.getElementById('modal-signup-success');
+    if (!name || !phone || !email) { errorEl.textContent = 'Please fill all fields'; errorEl.classList.remove('hidden'); setTimeout(()=>errorEl.classList.add('hidden'),5000); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errorEl.textContent = 'Invalid email'; errorEl.classList.remove('hidden'); setTimeout(()=>errorEl.classList.add('hidden'),5000); return; }
+    try {
+        const res = await fetch(API_URL + 'send-otp.php', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email}) });
+        const data = await res.json();
+        if (res.ok) {
+            modalEmail = email;
+            document.getElementById('modal-send-otp-btn').classList.add('hidden');
+            document.getElementById('modal-otp-section').classList.remove('hidden');
+            successEl.textContent = data.message; successEl.classList.remove('hidden'); errorEl.classList.add('hidden');
+            clearInterval(modalOtpTimer); modalOtpSeconds = 600;
+            modalOtpTimer = setInterval(() => {
+                modalOtpSeconds--;
+                const m = Math.floor(modalOtpSeconds/60), s = modalOtpSeconds%60;
+                document.getElementById('modal-otp-timer').textContent = m+':'+(s<10?'0':'')+s;
+                if (modalOtpSeconds <= 0) { clearInterval(modalOtpTimer); document.getElementById('modal-otp-timer').textContent = 'Expired'; }
+            }, 1000);
+        } else { errorEl.textContent = data.message; errorEl.classList.remove('hidden'); setTimeout(()=>errorEl.classList.add('hidden'),5000); }
+    } catch(_) { errorEl.textContent = 'Network error'; errorEl.classList.remove('hidden'); setTimeout(()=>errorEl.classList.add('hidden'),5000); }
+}
+
+async function verifyModalOtpAndSignup() {
+    const name = document.getElementById('modal-signup-name').value.trim();
+    const phone = document.getElementById('modal-signup-phone').value.trim();
+    const password = document.getElementById('modal-signup-password').value;
+    const confirm = document.getElementById('modal-signup-confirm-password').value;
+    const errorEl = document.getElementById('modal-signup-error');
+    let otp = '';
+    document.querySelectorAll('#modal-otp-container .otp-input').forEach(i => otp += i.value);
+    if (otp.length !== 6) { errorEl.textContent = 'Enter complete OTP'; errorEl.classList.remove('hidden'); setTimeout(()=>errorEl.classList.add('hidden'),5000); return; }
+    if (password !== confirm) { errorEl.textContent = 'Passwords do not match'; errorEl.classList.remove('hidden'); setTimeout(()=>errorEl.classList.add('hidden'),5000); return; }
+    if (password.length < 6) { errorEl.textContent = 'Password must be 6+ characters'; errorEl.classList.remove('hidden'); setTimeout(()=>errorEl.classList.add('hidden'),5000); return; }
+    try {
+        const vRes = await fetch(API_URL + 'verify-otp.php', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email:modalEmail,otp}) });
+        const vData = await vRes.json();
+        if (!vRes.ok || !vData.verified) { errorEl.textContent = vData.message || 'Invalid OTP'; errorEl.classList.remove('hidden'); setTimeout(()=>errorEl.classList.add('hidden'),5000); return; }
+        const sRes = await fetch(API_URL + 'signup.php', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({full_name:name,email:modalEmail,phone,password}) });
+        const sData = await sRes.json();
+        if (sRes.ok && sData.success) {
+            document.getElementById('modal-signup-success').textContent = 'Registration successful! Please login.';
+            document.getElementById('modal-signup-success').classList.remove('hidden');
+            setTimeout(() => switchModalTab('login'), 2000);
+        } else { errorEl.textContent = sData.message; errorEl.classList.remove('hidden'); setTimeout(()=>errorEl.classList.add('hidden'),5000); }
+    } catch(_) { errorEl.textContent = 'Network error'; errorEl.classList.remove('hidden'); setTimeout(()=>errorEl.classList.add('hidden'),5000); }
+}
+
+document.getElementById('auth-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal('auth-modal');
+});
+
+/* ═══════════════════ SETTINGS LOADER ═══════════════════ */
+async function loadFooterSettings() {
+    try {
+        const res = await fetch(API_URL + 'settings.php');
+        const s = await res.json();
+        if (s.clinic_name) document.getElementById('footer-clinic-name').innerHTML = '<i class="fas fa-user-md" style="margin-right:8px;"></i> ' + s.clinic_name;
+        if (s.clinic_email) document.getElementById('footer-email').innerHTML = '<i class="fas fa-envelope" style="margin-right:6px;"></i> ' + s.clinic_email;
+        if (s.clinic_phone) document.getElementById('footer-phone').innerHTML = '<i class="fas fa-phone" style="margin-right:6px;"></i> ' + s.clinic_phone;
+        if (s.clinic_address) document.getElementById('footer-address').innerHTML = '<i class="fas fa-map-marker-alt" style="margin-right:6px;"></i> ' + s.clinic_address;
+
+        const socialEl = document.getElementById('footer-social');
+        const links = [
+            { key:'facebook', icon:'fa-facebook', color:'#1877F2' },
+            { key:'instagram', icon:'fa-instagram', color:'#E4405F' },
+            { key:'twitter', icon:'fa-twitter', color:'#1DA1F2' },
+            { key:'youtube', icon:'fa-youtube', color:'#FF0000' },
+            { key:'whatsapp_number', icon:'fa-whatsapp', color:'#25D366' }
+        ];
+        socialEl.innerHTML = links.map(l => s[l.key] ? `<a href="${l.key === 'whatsapp_number' ? 'https://wa.me/' + s[l.key].replace(/[^0-9]/g,'') : s[l.key]}" target="_blank" rel="noopener" style="color:${l.color};opacity:0.8;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.8" title="${l.key === 'whatsapp_number' ? 'Chat on WhatsApp' : ''}"><i class="fab ${l.icon}"></i></a>` : '').join('');
+
+        const waFloat = document.getElementById('whatsapp-float');
+        if (waFloat && s.whatsapp_number) {
+            waFloat.href = 'https://wa.me/' + s.whatsapp_number.replace(/[^0-9]/g, '');
+            waFloat.style.display = 'flex';
+        }
+    } catch(_) {}
+}
+
+/* ═══════════════════ INIT ═══════════════════ */
+document.addEventListener('DOMContentLoaded', function() {
+    loadServices();
+    renderFAQs();
+    loadFooterSettings();
+    i18nInit();
+});
+</script>
+<a id="whatsapp-float" href="#" target="_blank" rel="noopener" style="display:none;position:fixed;bottom:24px;right:24px;z-index:999;width:56px;height:56px;background:#25D366;border-radius:50%;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,0.4);transition:all 0.3s;animation:waPulse 2s infinite;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><i class="fab fa-whatsapp" style="font-size:28px;color:white;"></i></a>
+<style>@keyframes waPulse{0%{box-shadow:0 4px 16px rgba(37,211,102,0.4)}50%{box-shadow:0 4px 24px rgba(37,211,102,0.7)}100%{box-shadow:0 4px 16px rgba(37,211,102,0.4)}}</style>
+</body>
+</html>

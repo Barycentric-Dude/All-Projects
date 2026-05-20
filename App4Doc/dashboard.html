@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Dr. Appointment</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo" id="sidebar-logo-container">
+                    <img id="clinic-logo-img" src="" alt="Clinic Logo" style="width:42px;height:42px;border-radius:8px;object-fit:cover;display:none;">
+                    <div class="sidebar-logo-icon" id="clinic-logo-default"><i class="fas fa-user-md"></i></div>
+                    <span>Dr. Appointment</span>
+                </div>
+                <div class="sidebar-user">
+                    <div class="sidebar-user-name" id="admin-name">Admin</div>
+                    <div class="sidebar-user-type" id="admin-type">Administrator</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-section="dashboard" onclick="showSection('dashboard')">
+                    <i class="fas fa-home"></i><span data-i18n="dash_nav_dashboard">Dashboard</span>
+                </div>
+                <div class="nav-item" data-section="appointments" onclick="showSection('appointments')">
+                    <i class="fas fa-calendar-alt"></i><span data-i18n="dash_nav_appointments">Appointments</span>
+                </div>
+                <div class="nav-item" data-section="booking" onclick="showSection('booking')">
+                    <i class="fas fa-plus-circle"></i><span data-i18n="dash_nav_booking">Book for Patient</span>
+                </div>
+                <div class="nav-item" data-section="users" onclick="showSection('users')">
+                    <i class="fas fa-users"></i><span data-i18n="dash_nav_users">Users</span>
+                </div>
+                <div class="nav-item" data-section="notes" onclick="showSection('notes')">
+                    <i class="fas fa-sticky-note"></i><span data-i18n="dash_nav_notes">Session Notes</span>
+                </div>
+                <div class="nav-item" data-section="blog" onclick="showSection('blog')">
+                    <i class="fas fa-newspaper"></i><span data-i18n="dash_nav_blog">Blog Manager</span>
+                </div>
+                <div class="nav-item" data-section="categories" onclick="showSection('categories')">
+                    <i class="fas fa-tags"></i><span data-i18n="dash_nav_categories">Categories</span>
+                </div>
+                <div class="nav-item" data-section="treatment-setup" onclick="showSection('treatment-setup')">
+                    <i class="fas fa-clinic-medical"></i><span>Treatment Setup</span>
+                </div>
+                <div class="nav-item" data-section="treatments" onclick="showSection('treatments')">
+                    <i class="fas fa-procedures"></i><span>Treatment Plans</span>
+                </div>
+                <div class="nav-item" data-section="finance" onclick="showSection('finance')">
+                    <i class="fas fa-chart-pie"></i><span>Finance</span>
+                </div>
+                <div class="nav-item" data-section="patient-register" onclick="showSection('patient-register')">
+                    <i class="fas fa-user-plus"></i><span>Patient Register</span>
+                </div>
+                <div class="nav-item" data-section="patient-accounts" onclick="showSection('patient-accounts')">
+                    <i class="fas fa-address-card"></i><span>Patient Accounts</span>
+                </div>
+                <div class="nav-item" data-section="settings" onclick="showSection('settings')">
+                    <i class="fas fa-cog"></i><span data-i18n="dash_nav_settings">Clinic Settings</span>
+                </div>
+                <div class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i><span data-i18n="dash_nav_logout">Logout</span>
+                </div>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="section-content fade-in">
+                <div class="page-header">
+                    <h1 class="page-title" data-i18n="dash_nav_dashboard">Dashboard</h1>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-value" id="stat-visitors">0</div>
+                        <div class="stat-label">Total Visitors</div>
+                    </div>
+                    <div class="stat-card secondary">
+                        <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+                        <div class="stat-value" id="stat-today">0</div>
+                        <div class="stat-label">Today's Appointments</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-value" id="stat-pending">0</div>
+                        <div class="stat-label">Pending Sessions</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-value" id="stat-completed">0</div>
+                        <div class="stat-label">Completed Sessions</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Today's Appointments</h3>
+                        <button class="btn btn-sm btn-secondary" onclick="showSection('booking')">
+                            <i class="fas fa-plus"></i> New Booking
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th data-i18n="booking_time">Time</th>
+                                    <th>Type</th>
+                                    <th data-i18n="booking_status">Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="today-appointments">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Appointments Section -->
+            <section id="appointments-section" class="section-content hidden">
+                <div class="page-header">
+                    <h1 class="page-title" data-i18n="dash_nav_appointments">All Appointments</h1>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" onclick="filterAppointments('all', this)" data-i18n="booking_all">All</button>
+                            <button class="filter-tab" onclick="filterAppointments('scheduled', this)">Scheduled</button>
+                            <button class="filter-tab" onclick="filterAppointments('completed', this)" data-i18n="booking_completed">Completed</button>
+                            <button class="filter-tab" onclick="filterAppointments('cancelled', this)" data-i18n="booking_cancelled">Cancelled</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th data-i18n="booking_date">Date</th>
+                                    <th data-i18n="booking_time">Time</th>
+                                    <th>Type</th>
+                                    <th data-i18n="booking_status">Status</th>
+                                    <th>Next Appointment</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="all-appointments">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Book for Patient Section -->
+            <section id="booking-section" class="section-content hidden">
+                <div class="page-header">
+                    <h1 class="page-title">Book Appointment for Patient</h1>
+                </div>
+                
+                <div class="form-section">
+                    <div class="form-section-title">Select Patient</div>
+                    <div class="form-group">
+                        <label for="patient-search">Search Patient</label>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="patient-search" placeholder="Search by name or email..." oninput="searchPatients()">
+                        </div>
+                        <div id="patient-results" class="search-results" style="max-height: 200px; overflow-y: auto; border: 2px solid var(--border); border-radius: var(--radius-sm); margin-top: 8px;">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vip-name">Or Create VIP Patient</label>
+                            <input type="text" id="vip-name" placeholder="VIP Patient Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="vip-phone" data-i18n="auth_phone">Phone Number</label>
+                            <input type="tel" id="vip-phone" placeholder="Phone Number" data-i18n="auth_phone" data-i18n-target="placeholder">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vip-email" data-i18n="auth_email">Email Address</label>
+                            <input type="email" id="vip-email" placeholder="Email Address" data-i18n="auth_email" data-i18n-target="placeholder">
+                        </div>
+                        <div class="form-group" style="display: flex; align-items: flex-end;">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" id="send-credentials" checked> 
+                                Send login credentials to patient
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <div class="form-section-title">Select Date & Time</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="booking-date" data-i18n="booking_date">Date</label>
+                            <input type="date" id="booking-date" onchange="loadAdminSlots()">
+                        </div>
+                    </div>
+                    
+                    <div class="slots-grid" id="admin-slots-container">
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="bookForPatient()">
+                    <i class="fas fa-calendar-check"></i> <span data-i18n="book_btn">Book Appointment</span>
+                </button>
+            </section>
+            
+            <!-- Users Section -->
+            <section id="users-section" class="section-content hidden">
+                <div class="page-header">
+                    <h1 class="page-title">User Management</h1>
+                    <button class="btn btn-primary" onclick="openCreateUserModal()">
+                        <i class="fas fa-plus"></i> Add User
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" onclick="filterUsers('all', this)" data-i18n="booking_all">All</button>
+                            <button class="filter-tab" onclick="filterUsers('visitors', this)">Visitors</button>
+                            <button class="filter-tab" onclick="filterUsers('superuser', this)">Staff</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Type</th>
+                                    <th data-i18n="booking_status">Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Notes Section -->
+            <section id="notes-section" class="section-content hidden">
+                <div class="page-header">
+                    <h1 class="page-title" data-i18n="dash_nav_notes">Session Notes</h1>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label for="notes-appointment">Select Appointment</label>
+                    <select id="notes-appointment" onchange="loadAppointmentNotes()">
+                        <option value="">Select an appointment...</option>
+                    </select>
+                </div>
+                
+                <div class="form-section">
+                    <div class="form-section-title">Session Information</div>
+                    <div class="form-group">
+                        <label for="session-notes" data-i18n="dash_nav_notes">Session Notes</label>
+                        <textarea id="session-notes" placeholder="Enter session notes, observation details, patient feedback..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="notes-grid">
+                    <div class="note-card">
+                        <div class="note-label">Psychological Analysis</div>
+                        <div class="form-group">
+                            <textarea id="psychological-analysis" placeholder="Enter psychological analysis, observations, insights..." style="min-height: 100px;"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="note-card">
+                        <div class="note-label">Important Information</div>
+                        <div class="form-group">
+                            <textarea id="important-info" placeholder="Enter important information, key points to remember..." style="min-height: 100px;"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <div class="form-section-title">Diagnosis & Treatment Plan</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prescription" data-i18n="booking_prescription">Prescription</label>
+                            <textarea id="prescription" placeholder="Enter prescription details, medications, dosage..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Assign Treatment Category</label>
+                            <select id="treatment-category-assign" onchange="onTreatmentCategoryChange()">
+                                <option value="">-- None (no treatment plan) --</option>
+                            </select>
+                            <p style="color:var(--text-light);font-size:0.82rem;margin-top:4px;" id="tc-assign-help">Selecting a category will auto-assign a treatment plan for this patient.</p>
+                        </div>
+                    </div>
+                    <div id="notes-treatment-steps" class="hidden mt-2">
+                        <div class="form-section-title">Treatment Plan Steps</div>
+                        <div id="notes-steps-container"></div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="next-date">Next Appointment Date</label>
+                            <input type="date" id="next-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="next-time">Next Time Slot</label>
+                            <select id="next-time">
+                                <option value="">Select time slot...</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="checkbox" id="auto-book" checked> 
+                            Auto-book next appointment
+                        </label>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="saveAppointmentNotes()">
+                    <i class="fas fa-save"></i> Save Notes & Book Next
+                </button>
+                
+                <div class="form-section mt-3">
+                    <div class="form-section-title">Change Password</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="user-password-select">Select User</label>
+                            <select id="user-password-select" onchange="loadUserForPassword()">
+                                <option value="">Select user...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">New Password</label>
+                            <input type="password" id="new-password" placeholder="Enter new password">
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="changeUserPassword()">
+                        <i class="fas fa-key"></i> Change Password
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Blog Manager Section -->
+            <section id="blog-section" class="section-content hidden">
+                <div class="page-header flex-between">
+                    <h1 class="page-title" data-i18n="dash_nav_blog">Blog Manager</h1>
+                    <button class="btn btn-primary" onclick="openBlogEditor()"><i class="fas fa-plus"></i> New Blog</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-body" id="blog-list">
+                        <div class="loading"><div class="spinner"></div></div>
+                    </div>
+                </div>
+
+                <!-- Blog Editor Modal -->
+                <div class="modal-overlay" id="blog-editor-modal">
+                    <div class="modal" style="max-width:800px;">
+                        <div class="modal-header">
+                            <h3 class="modal-title" id="blog-editor-title">New Blog Post</h3>
+                            <button class="modal-close" onclick="closeModal('blog-editor-modal')"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label>Blog Title</label>
+                                <input type="text" id="blog-title" placeholder="Enter blog title">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select id="blog-category"><option value="">Select category...</option></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Publish</label>
+                                    <select id="blog-publish">
+                                        <option value="1">Published</option>
+                                        <option value="0">Draft</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Content (Rich Text)</label>
+                                <div id="blog-toolbar" style="display:flex; gap:4px; flex-wrap:wrap; padding:8px; background:var(--background); border:1px solid var(--border); border-bottom:none; border-radius:8px 8px 0 0;">
+                                    <button type="button" class="btn btn-sm btn-outline" onclick="document.execCommand('bold')"><b>B</b></button>
+                                    <button type="button" class="btn btn-sm btn-outline" onclick="document.execCommand('italic')"><i>I</i></button>
+                                    <button type="button" class="btn btn-sm btn-outline" onclick="document.execCommand('underline')"><u>U</u></button>
+                                    <button type="button" class="btn btn-sm btn-outline" onclick="document.execCommand('insertOrderedList')">OL</button>
+                                    <button type="button" class="btn btn-sm btn-outline" onclick="document.execCommand('insertUnorderedList')">UL</button>
+                                    <button type="button" class="btn btn-sm btn-outline" onclick="document.execCommand('formatBlock', false, 'h2')">H2</button>
+                                    <button type="button" class="btn btn-sm btn-outline" onclick="document.execCommand('formatBlock', false, 'h3')">H3</button>
+                                    <button type="button" class="btn btn-sm btn-outline" onclick="document.execCommand('formatBlock', false, 'blockquote')">Quote</button>
+                                    <button type="button" class="btn btn-sm btn-outline" onclick="document.execCommand('insertHorizontalRule')">HR</button>
+                                    <input type="color" id="blog-forecolor" style="width:32px;height:32px;padding:0;border:none;cursor:pointer;" onchange="document.execCommand('foreColor', false, this.value)">
+                                </div>
+                                <div id="blog-editor" contenteditable="true" style="min-height:300px; padding:16px; border:1px solid var(--border); border-radius:0 0 8px 8px; font-family:'Source Sans 3',sans-serif; line-height:1.7; background:white;" placeholder="Write your blog content here..."></div>
+                            </div>
+                            <div class="form-section-title mt-3">Media Uploads (Max 3 images + 1 video)</div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Image 1</label>
+                                    <input type="file" id="blog-img1" accept="image/*" onchange="previewBlogImg(this, 'preview-img1')">
+                                    <div id="preview-img1" style="width:100px;height:80px;margin-top:4px;border-radius:4px;overflow:hidden;background:var(--background);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--text-light);">No file</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Image 2</label>
+                                    <input type="file" id="blog-img2" accept="image/*" onchange="previewBlogImg(this, 'preview-img2')">
+                                    <div id="preview-img2" style="width:100px;height:80px;margin-top:4px;border-radius:4px;overflow:hidden;background:var(--background);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--text-light);">No file</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Image 3</label>
+                                    <input type="file" id="blog-img3" accept="image/*" onchange="previewBlogImg(this, 'preview-img3')">
+                                    <div id="preview-img3" style="width:100px;height:80px;margin-top:4px;border-radius:4px;overflow:hidden;background:var(--background);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--text-light);">No file</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Video (max 200MB)</label>
+                                    <input type="file" id="blog-video" accept="video/*">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-outline" onclick="closeModal('blog-editor-modal')" data-i18n="booking_cancel">Cancel</button>
+                            <button class="btn btn-primary" onclick="saveBlogPost()"><i class="fas fa-save"></i> Publish Blog</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories & Services Section -->
+            <section id="categories-section" class="section-content hidden">
+                <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px;">
+                    <h1 class="page-title" style="margin:0;">Categories &amp; Services</h1>
+                    <div style="display:flex;gap:8px;">
+                        <button class="btn btn-primary" onclick="openCategoryModal()"><i class="fas fa-plus"></i> Add Category</button>
+                    </div>
+                </div>
+                <div id="category-list"></div>
+
+                <!-- Category Modal -->
+                <div class="modal-overlay" id="category-modal">
+                    <div class="modal" style="max-width:550px;">
+                        <div class="modal-header">
+                            <h3 class="modal-title" id="cat-modal-title">Add Category</h3>
+                            <button class="modal-close" onclick="closeModal('category-modal')"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" id="cat-id" value="">
+                            <div class="form-group">
+                                <label>Category Name</label>
+                                <input type="text" id="category-name" placeholder="e.g. Consultation & Assessment" required>
+                                <p style="color:var(--text-light);font-size:0.8rem;margin-top:4px;">This is the main heading shown on the front page.</p>
+                            </div>
+                            <div class="form-group">
+                                <label>Description (optional)</label>
+                                <textarea id="category-desc" rows="2" placeholder="Brief description of this category..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Photo (optional)</label>
+                                <input type="file" id="cat-image" accept="image/jpeg,image/png,image/gif,image/webp">
+                                <div id="cat-image-preview" style="margin-top:8px;max-width:150px;display:none;">
+                                    <img id="cat-image-preview-img" src="" style="width:100%;border-radius:6px;">
+                                </div>
+                            </div>
+                            <div class="form-row" style="display:flex;gap:16px;">
+                                <div class="form-group">
+                                    <label>Sort Order</label>
+                                    <input type="number" id="cat-sort" value="0" min="0" style="max-width:80px;">
+                                </div>
+                                <div class="form-group" style="display:flex;align-items:flex-end;padding-bottom:4px;">
+                                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                                        <input type="checkbox" id="cat-show-front" checked>
+                                        Show on front page
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-outline" onclick="closeModal('category-modal')">Cancel</button>
+                            <button class="btn btn-primary" onclick="saveCategory()"><i class="fas fa-save"></i> Save</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Item Modal -->
+                <div class="modal-overlay" id="service-item-modal">
+                    <div class="modal" style="max-width:600px;">
+                        <div class="modal-header">
+                            <h3 class="modal-title" id="svc-modal-title">Add Service</h3>
+                            <button class="modal-close" onclick="closeModal('service-item-modal')"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" id="svc-id" value="">
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="svc-category-id" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Title</label>
+                                <input type="text" id="svc-title" placeholder="e.g. Psychiatric Consultation" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Content (up to 500 words)</label>
+                                <textarea id="svc-content" rows="4" maxlength="3500" placeholder="Describe this service..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Tile Layout</label>
+                                <div class="layout-picker" id="svc-layout-picker">
+                                    <div class="layout-option selected" data-layout="vertical" title="Vertical — Image top, text below"><i class="fas fa-align-left"></i><span>Vertical</span></div>
+                                    <div class="layout-option" data-layout="two-column" title="Two Column — Image left, text right"><i class="fas fa-columns"></i><span>Two Col</span></div>
+                                    <div class="layout-option" data-layout="alternating" title="Alternating — Image right, text left"><i class="fas fa-exchange-alt"></i><span>Alternate</span></div>
+                                    <div class="layout-option" data-layout="grid" title="Grid — 2×2 blocks"><i class="fas fa-th"></i><span>Grid</span></div>
+                                    <div class="layout-option" data-layout="zigzag" title="Zigzag — Alternating rows"><i class="fas fa-layer-group"></i><span>Zigzag</span></div>
+                                    <div class="layout-option" data-layout="card" title="Card — Compact card"><i class="fas fa-id-card"></i><span>Card</span></div>
+                                    <div class="layout-option" data-layout="masonry" title="Masonry — Unequal blocks"><i class="fas fa-th-large"></i><span>Masonry</span></div>
+                                    <div class="layout-option" data-layout="hero" title="Hero — Full-width banner"><i class="fas fa-image"></i><span>Hero</span></div>
+                                    <div class="layout-option" data-layout="flex" title="Flex — Side-by-side"><i class="fas fa-arrows-alt-h"></i><span>Flex</span></div>
+                                    <div class="layout-option" data-layout="editorial" title="Editorial — Magazine style"><i class="fas fa-newspaper"></i><span>Editorial</span></div>
+                                </div>
+                                <input type="hidden" id="svc-layout" value="vertical">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Images (up to 3)</label>
+                                <div class="svc-image-uploads">
+                                    <div class="svc-image-field">
+                                        <label>Image 1</label>
+                                        <input type="file" id="svc-image" accept="image/jpeg,image/png,image/gif,image/webp">
+                                        <div id="svc-image-preview" style="margin-top:6px;max-width:150px;display:none;"><img id="svc-image-preview-img" src="" style="width:100%;border-radius:6px;"></div>
+                                    </div>
+                                    <div class="svc-image-field">
+                                        <label>Image 2</label>
+                                        <input type="file" id="svc-image2" accept="image/jpeg,image/png,image/gif,image/webp">
+                                        <div id="svc-image2-preview" style="margin-top:6px;max-width:150px;display:none;"><img id="svc-image2-preview-img" src="" style="width:100%;border-radius:6px;"></div>
+                                    </div>
+                                    <div class="svc-image-field">
+                                        <label>Image 3</label>
+                                        <input type="file" id="svc-image3" accept="image/jpeg,image/png,image/gif,image/webp">
+                                        <div id="svc-image3-preview" style="margin-top:6px;max-width:150px;display:none;"><img id="svc-image3-preview-img" src="" style="width:100%;border-radius:6px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Sort Order</label>
+                                <input type="number" id="svc-sort" value="0" min="0" style="max-width:100px;">
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-outline" onclick="closeModal('service-item-modal')">Cancel</button>
+                            <button class="btn btn-primary" onclick="saveServiceItem()"><i class="fas fa-save"></i> Save</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Treatment Setup Section -->
+            <section id="treatment-setup-section" class="section-content hidden">
+                <div class="page-header flex-between">
+                    <h1 class="page-title">Treatment Setup</h1>
+                    <button class="btn btn-primary" onclick="openTreatmentCategoryModal()"><i class="fas fa-plus"></i> Add Category</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Service Categories</h3>
+                    </div>
+                    <div class="card-body" id="treatment-category-list">
+                        <div class="loading"><div class="spinner"></div></div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header flex-between">
+                        <h3 class="card-title">Protocol Steps <span id="selected-category-label" style="font-weight:400;font-size:0.9rem;color:var(--text-light);">(select a category above)</span></h3>
+                        <button class="btn btn-sm btn-primary" onclick="openProtocolStepModal()" id="add-step-btn" style="display:none;"><i class="fas fa-plus"></i> Add Step</button>
+                    </div>
+                    <div class="card-body" id="protocol-steps-list">
+                        <div class="empty-state"><i class="fas fa-arrow-up"></i><h3>Select a category</h3><p>Click a category above to manage its protocol steps.</p></div>
+                    </div>
+                </div>
+
+                <!-- Treatment Category Modal -->
+                <div class="modal-overlay" id="treatment-category-modal">
+                    <div class="modal">
+                        <div class="modal-header">
+                            <h3 class="modal-title" id="treatment-category-modal-title">Add Treatment Category</h3>
+                            <button class="modal-close" onclick="closeModal('treatment-category-modal')"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label>Category Name</label>
+                                <input type="text" id="tc-name" placeholder="e.g. Physiotherapy, Counselling">
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="tc-description" placeholder="Short description of this treatment category"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Icon (Font Awesome class)</label>
+                                <input type="text" id="tc-icon" placeholder="fa-stethoscope" value="fa-stethoscope">
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-outline" onclick="closeModal('treatment-category-modal')">Cancel</button>
+                            <button class="btn btn-primary" onclick="saveTreatmentCategory()"><i class="fas fa-save"></i> Save</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Protocol Step Modal -->
+                <div class="modal-overlay" id="protocol-step-modal">
+                    <div class="modal">
+                        <div class="modal-header">
+                            <h3 class="modal-title" id="protocol-step-modal-title">Add Protocol Step</h3>
+                            <button class="modal-close" onclick="closeModal('protocol-step-modal')"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label>Step Name</label>
+                                <input type="text" id="ps-name" placeholder="e.g. Initial Assessment">
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="ps-description" placeholder="Details about this step"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Step Number</label>
+                                    <input type="number" id="ps-number" value="1" min="1">
+                                </div>
+                                <div class="form-group">
+                                    <label>Amount (₹)</label>
+                                    <input type="number" id="ps-amount" value="0" min="0" step="0.01">
+                                </div>
+                            </div>
+                            <input type="hidden" id="ps-category-id" value="">
+                            <input type="hidden" id="ps-edit-id" value="">
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-outline" onclick="closeModal('protocol-step-modal')">Cancel</button>
+                            <button class="btn btn-primary" onclick="saveProtocolStep()"><i class="fas fa-save"></i> Save</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Treatments Section -->
+            <section id="treatments-section" class="section-content hidden">
+                <div class="page-header">
+                    <h1 class="page-title">Treatment Plans</h1>
+                </div>
+
+                <div class="card">
+                    <div class="card-body" id="all-treatments-list">
+                        <div class="loading"><div class="spinner"></div></div>
+                    </div>
+                </div>
+
+                <!-- Update Step Modal -->
+                <div class="modal-overlay" id="update-step-modal">
+                    <div class="modal">
+                        <div class="modal-header">
+                            <h3 class="modal-title">Update Step</h3>
+                            <button class="modal-close" onclick="closeModal('update-step-modal')"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select id="us-status">
+                                    <option value="completed">Completed</option>
+                                    <option value="skipped">Skipped</option>
+                                    <option value="pending">Pending</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Paid Amount (₹)</label>
+                                <input type="number" id="us-paid" value="0" min="0" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Notes</label>
+                                <textarea id="us-notes" placeholder="Optional notes about this step"></textarea>
+                            </div>
+                            <input type="hidden" id="us-step-id" value="">
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-outline" onclick="closeModal('update-step-modal')">Cancel</button>
+                            <button class="btn btn-primary" onclick="saveUpdateStep()"><i class="fas fa-save"></i> Save</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Finance Section -->
+            <section id="finance-section" class="section-content hidden">
+                <div class="page-header">
+                    <h1 class="page-title">Finance Dashboard</h1>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <div class="stat-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                        <div class="stat-value" id="fin-receivable">₹0</div>
+                        <div class="stat-label">Total Receivable</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-value" id="fin-received">₹0</div>
+                        <div class="stat-label">Total Received</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-icon"><i class="fas fa-balance-scale"></i></div>
+                        <div class="stat-value" id="fin-balance">₹0</div>
+                        <div class="stat-label">Outstanding Balance</div>
+                    </div>
+                    <div class="stat-card secondary">
+                        <div class="stat-icon"><i class="fas fa-procedures"></i></div>
+                        <div class="stat-value" id="fin-active">0</div>
+                        <div class="stat-label">Active Treatments</div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                        <h3 class="card-title" id="finance-breakdown-title">Category-wise Breakdown</h3>
+                        <div style="display:flex;gap:6px;">
+                            <button class="btn btn-sm btn-outline" onclick="printFinance()" title="Print"><i class="fas fa-print"></i> Print</button>
+                            <button class="btn btn-sm btn-outline-success" onclick="exportFinanceExcel()" title="Export to Excel"><i class="fas fa-file-excel"></i> Export</button>
+                        </div>
+                    </div>
+                    <div class="card-body" id="finance-breakdown">
+                        <div class="loading"><div class="spinner"></div></div>
+                    </div>
+                </div>
+
+                <!-- Drill-down modal for category patients -->
+                <div class="modal-overlay" id="finance-drill-modal">
+                    <div class="modal" style="max-width:800px;">
+                        <div class="modal-header">
+                            <h3 class="modal-title" id="fin-drill-title">Category Details</h3>
+                            <button class="modal-close" onclick="closeModal('finance-drill-modal')"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="modal-body" id="fin-drill-body">
+                            <div class="loading"><div class="spinner"></div></div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-outline" onclick="closeModal('finance-drill-modal')">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Patient Register Section -->
+            <section id="patient-register-section" class="section-content hidden">
+                <div class="page-header">
+                    <h1 class="page-title"><i class="fas fa-user-plus"></i> Patient Register</h1>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Register New Patient</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" id="reg-name" placeholder="Patient full name">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address *</label>
+                                <input type="email" id="reg-email" placeholder="patient@example.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="reg-phone" placeholder="Phone number">
+                            </div>
+                            <div class="form-group">
+                                <label>Address</label>
+                                <input type="text" id="reg-address" placeholder="Full address">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <input type="date" id="reg-dob">
+                            </div>
+                            <div class="form-group">
+                                <label>Gender</label>
+                                <select id="reg-gender">
+                                    <option value="">-- Select --</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Emergency Contact Name</label>
+                                <input type="text" id="reg-emergency-name" placeholder="Emergency contact">
+                            </div>
+                            <div class="form-group">
+                                <label>Emergency Contact Phone</label>
+                                <input type="tel" id="reg-emergency-phone" placeholder="Emergency phone">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Medical History Notes</label>
+                            <textarea id="reg-medical-history" placeholder="Any relevant medical history, allergies, or notes..."></textarea>
+                        </div>
+                        <div class="form-group" style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+                            <input type="checkbox" id="reg-send-credentials" checked>
+                            <label for="reg-send-credentials" style="margin:0;">Send login credentials to patient via email</label>
+                        </div>
+                        <div class="form-group" style="display:flex;align-items:center;gap:8px;">
+                            <input type="checkbox" id="reg-assign-treatment">
+                            <label for="reg-assign-treatment" style="margin:0;">Assign treatment category</label>
+                        </div>
+                        <div class="form-group hidden" id="reg-treatment-select-group">
+                            <label>Treatment Category</label>
+                            <select id="reg-treatment-category"><option value="">Select...</option></select>
+                        </div>
+                        <div style="margin-top:20px;">
+                            <button class="btn btn-primary" onclick="registerPatient()"><i class="fas fa-save"></i> Register Patient</button>
+                            <span id="reg-result" style="margin-left:12px;font-size:0.9rem;"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Patient Accounts Section -->
+            <section id="patient-accounts-section" class="section-content hidden">
+                <div class="page-header flex-between">
+                    <h1 class="page-title"><i class="fas fa-address-card"></i> Patient Accounts</h1>
+                    <button class="btn btn-primary" onclick="showSection('patient-register')"><i class="fas fa-plus"></i> New Patient</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="form-row" style="width:100%;gap:12px;margin:0;">
+                            <div class="form-group" style="margin:0;flex:1;">
+                                <input type="text" id="pa-search" placeholder="Search by name, email, or phone..." oninput="filterPatientAccounts()" style="margin:0;">
+                            </div>
+                            <div class="form-group" style="margin:0;width:auto;">
+                                <select id="pa-status-filter" onchange="filterPatientAccounts()" style="margin:0;">
+                                    <option value="all">All Patients</option>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body" id="patient-accounts-list">
+                        <div class="loading"><div class="spinner"></div></div>
+                    </div>
+                </div>
+
+                <!-- Patient Account Detail Modal -->
+                <div class="modal-overlay" id="patient-detail-modal">
+                    <div class="modal" style="max-width:800px;">
+                        <div class="modal-header">
+                            <h3 class="modal-title" id="pd-name">Patient Details</h3>
+                            <button class="modal-close" onclick="closeModal('patient-detail-modal')"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="modal-body" id="pd-body">
+                            <div class="loading"><div class="spinner"></div></div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-outline" onclick="closeModal('patient-detail-modal')">Close</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edit Patient Modal -->
+                <div class="modal-overlay" id="edit-patient-modal">
+                    <div class="modal" style="max-width:500px;">
+                        <div class="modal-header">
+                            <h3 class="modal-title">Edit Patient</h3>
+                            <button class="modal-close" onclick="closeModal('edit-patient-modal')"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="ep-name">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="ep-email">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="ep-phone">
+                            </div>
+                            <div class="form-group hidden" id="ep-password-group">
+                                <label>New Password</label>
+                                <input type="password" id="ep-password" placeholder="Leave blank to keep current">
+                            </div>
+                            <input type="hidden" id="ep-id" value="">
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-outline" onclick="closeModal('edit-patient-modal')">Cancel</button>
+                            <button class="btn btn-primary" onclick="saveEditPatient()"><i class="fas fa-save"></i> Save</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Clinic Settings Section -->
+            <section id="settings-section" class="section-content hidden">
+                <div class="page-header flex-between">
+                    <h1 class="page-title" data-i18n="dash_nav_settings">Clinic Settings</h1>
+                    <button class="btn btn-primary" onclick="saveClinicSettings()"><i class="fas fa-save"></i> <span data-i18n="dash_save_all">Save All Settings</span></button>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title">Clinic Logo</div>
+                    <div style="display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+                        <div id="logo-preview" style="width:120px;height:120px;border:2px dashed var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--background);">
+                            <img id="preview-img" src="" alt="Preview" style="width:100%;height:100%;object-fit:contain;display:none;">
+                            <i id="preview-placeholder" class="fas fa-image" style="font-size:2rem;color:var(--text-light);"></i>
+                        </div>
+                        <div>
+                            <p style="margin-bottom:8px;color:var(--text-secondary);">Upload your clinic logo (PNG, JPG, GIF, WEBP)</p>
+                            <input type="file" id="logo-input" accept="image/png,image/jpg,image/jpeg,image/gif,image/webp" style="display:none;">
+                            <button class="btn btn-secondary" onclick="document.getElementById('logo-input').click()">
+                                <i class="fas fa-upload"></i> Choose Logo
+                            </button>
+                            <button class="btn btn-outline" onclick="removeLogo()" style="margin-left:8px;">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                    <div id="logo-upload-status" class="mt-2"></div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title">Clinic Information</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Clinic Name</label>
+                            <input type="text" id="set-clinic_name" placeholder="e.g. Dr. Karve's Psychiatric Clinic">
+                        </div>
+                        <div class="form-group">
+                            <label>Clinic Email</label>
+                            <input type="email" id="set-clinic_email" placeholder="clinic@example.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Clinic Phone</label>
+                            <input type="text" id="set-clinic_phone" placeholder="Phone number">
+                        </div>
+                        <div class="form-group">
+                            <label>Clinic Address</label>
+                            <input type="text" id="set-clinic_address" placeholder="Full address">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title">Social Media Links</div>
+                    <p style="color:var(--text-light);font-size:0.85rem;margin-bottom:16px;">Enter full URLs including https://</p>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fab fa-facebook" style="color:#1877F2;"></i> Facebook</label>
+                            <input type="url" id="set-facebook" placeholder="https://facebook.com/yourpage">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fab fa-instagram" style="color:#E4405F;"></i> Instagram</label>
+                            <input type="url" id="set-instagram" placeholder="https://instagram.com/yourhandle">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fab fa-youtube" style="color:#FF0000;"></i> YouTube</label>
+                            <input type="url" id="set-youtube" placeholder="https://youtube.com/@yourchannel">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp Number</label>
+                            <input type="text" id="set-whatsapp_number" placeholder="e.g. 919876543210 (with country code)">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="set-whatsapp_notify" value="1" style="margin-right:6px;">
+                                <i class="fab fa-whatsapp" style="color:#25D366;"></i> Send WhatsApp notifications for new bookings
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title" data-i18n="nav_language">Language</div>
+                    <div class="form-group">
+                        <label for="set-default_language" data-i18n="dash_language_label">Default Language</label>
+                        <select id="set-default_language" style="max-width:300px;">
+                            <option value="en" data-i18n="dash_language_en">English</option>
+                            <option value="hi" data-i18n="dash_language_hi">हिन्दी</option>
+                            <option value="mr" data-i18n="dash_language_mr">मराठी</option>
+                        </select>
+                        <p style="color:var(--text-light);font-size:0.82rem;margin-top:6px;">Users can override this from the language switcher in the navigation bar.</p>
+                    </div>
+                </div>
+
+            </section>
+            <!-- End Settings Section -->
+            
+        </main>
+    </div>
+    
+    <!-- Create User Modal -->
+    <div class="modal-overlay" id="create-user-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New User</h3>
+                <button class="modal-close" onclick="closeModal('create-user-modal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="new-user-type">User Type</label>
+                    <select id="new-user-type">
+                        <option value="visitor">Visitor</option>
+                        <option value="superuser">Staff (SuperUser)</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="new-user-name" data-i18n="auth_full_name">Full Name</label>
+                    <input type="text" id="new-user-name" placeholder="Full Name" data-i18n="auth_full_name" data-i18n-target="placeholder">
+                </div>
+                <div class="form-group">
+                    <label for="new-user-email">Email</label>
+                    <input type="email" id="new-user-email" placeholder="Email">
+                </div>
+                <div class="form-group">
+                    <label for="new-user-phone">Phone</label>
+                    <input type="tel" id="new-user-phone" placeholder="Phone">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="auto-generate-password" checked> 
+                        Auto-generate password and send credentials
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('create-user-modal')" data-i18n="booking_cancel">Cancel</button>
+                <button class="btn btn-primary" onclick="createUser()">Create User</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notes Step Payment Modal -->
+    <div class="modal-overlay" id="ns-paid-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Update Payment</h3>
+                <button class="modal-close" onclick="closeModal('ns-paid-modal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Paid Amount (₹)</label>
+                    <input type="number" id="ns-paid-amount" value="0" min="0" step="0.01">
+                </div>
+                <input type="hidden" id="ns-paid-step-id" value="">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('ns-paid-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveNotesStepPaid()"><i class="fas fa-save"></i> Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <div class="alert alert-success" id="success-alert" style="position: fixed; top: 20px; right: 20px; z-index: 1000; display: none;"></div>
+    <div class="alert alert-error" id="error-alert" style="position: fixed; top: 20px; right: 20px; z-index: 1000; display: none;"></div>
+    
+    <script src="js/i18n.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

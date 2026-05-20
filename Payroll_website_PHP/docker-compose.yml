@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: payroll_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: payroll_db
+      MYSQL_USER: payroll_user
+      MYSQL_PASSWORD: payroll_secure_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: payroll_backend
+    restart: always
+    environment:
+      FLASK_ENV: production
+      SECRET_KEY: ${SECRET_KEY:-your-super-secret-key}
+      DATABASE_URL: mysql+pymysql://payroll_user:payroll_secure_password@db:3306/payroll_db
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-jwt-super-secret-key}
+      COMPANY_NAME: ${COMPANY_NAME:-PayCorp Solutions}
+    ports:
+      - "5000:5000"
+    volumes:
+      - uploads_data:/app/uploads
+      - logs_data:/app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
+  uploads_data:
+  logs_data:

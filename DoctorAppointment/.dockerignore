@@ -1,0 +1,9 @@
+.git
+.gitignore
+Doctor Appointment/
+node_modules
+*.md
+*.txt
+*.bat
+*.zip
+.vscode

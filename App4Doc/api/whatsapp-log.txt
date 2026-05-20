@@ -1,0 +1,28 @@
+=== WHATSAPP ===
+To: 919999999999
+Time: 2026-05-09 17:48:21
+Test message from clinic
+===============
+
+=== WHATSAPP ===
+To: 7972574237
+Time: 2026-05-16 19:36:30
+ New Appointment Booking
+Patient: Gopal
+Phone: 88889999
+Date: 2026-05-16
+Time: 09:30:00
+Please check the dashboard for details.
+===============
+
+=== WHATSAPP ===
+To: 7972574237
+Time: 2026-05-17 05:17:41
+ New Appointment Booking
+Patient: Gopal
+Phone: 88889999
+Date: 2026-05-19
+Time: 16:00:00
+Please check the dashboard for details.
+===============
+

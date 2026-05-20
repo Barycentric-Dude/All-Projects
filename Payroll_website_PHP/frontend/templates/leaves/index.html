@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Management - PayCorp Payroll</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header"><h2>PayCorp</h2><p>Payroll Management System</p></div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>Dashboard</a>
+            <a href="/employees"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>Employees</a>
+            <a href="/attendance"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>Attendance</a>
+            <a href="/leaves" class="active"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>Leave Management</a>
+            <div class="sidebar-section">Payroll</div>
+            <a href="/formula-designer"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>Formula Designer</a>
+            <a href="/payroll"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>Payroll Processing</a>
+            <a href="/my-payslips"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>Payslips</a>
+            <div class="sidebar-section">More</div>
+            <a href="/reimbursements"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"></path></svg>Reimbursements</a>
+            <a href="/reports"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>Reports</a>
+            <div class="sidebar-section">Admin</div>
+            <a href="/settings/leave-types"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>Leave Types</a>
+            <a href="/settings/user-logins"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>User Logins</a>
+            <a href="/my-profile"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>My Profile</a>
+            <a href="#" onclick="logout(); return false;"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4V7a2 2 0 00-2-2h-4"></path></svg>Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <h1 class="text-xl font-semibold text-gray-800">Leave Management</h1>
+            <div class="flex items-center gap-4">
+                <span id="userName" class="text-sm text-gray-600"></span>
+                <a href="/dashboard" class="btn btn-outline btn-sm">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div id="alertContainer"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Leave Balance -->
+                <div class="card">
+                    <div class="card-header"><h3>Leave Balance</h3></div>
+                    <div id="leaveBalance">
+                        <p class="text-gray-500">Loading...</p>
+                    </div>
+                </div>
+
+                <!-- Apply Leave -->
+                <div class="card">
+                    <div class="card-header"><h3>Apply for Leave</h3></div>
+                    <form id="leaveForm" class="space-y-4">
+                        <div class="form-group" id="employeeFieldGroup" style="display:none">
+                            <label>Employee</label>
+                            <select id="employeeSelect" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Leave Type</label>
+                            <select id="leaveType" required class="form-control"></select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Start Date</label>
+                                <input type="date" id="startDate" required class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>End Date</label>
+                                <input type="date" id="endDate" required class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Reason</label>
+                            <textarea id="leaveReason" required class="form-control h-20"></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn btn-primary">Submit Application</button>
+                    </form>
+                </div>
+
+                <!-- Leave History -->
+                <div class="lg:col-span-3 card">
+                    <div class="card-header">
+                        <h3>Leave History</h3>
+                        <select id="statusFilter" onchange="loadLeaves()" class="form-control w-32">
+                            <option value="">All</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody id="leavesBody">
+                                <tr><td colspan="7" class="text-center py-8">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!Auth.isAuthenticated()) { window.location.href = '/'; return; }
+
+            const user = Auth.getUser();
+            document.getElementById('userName').textContent = user.username;
+
+            await Promise.all([loadLeaveTypes(), loadLeaveBalance(), loadLeaves(), loadEmployees()]);
+
+            if (Auth.isAdmin() || Auth.isHR()) {
+                document.getElementById('employeeFieldGroup').style.display = '';
+            }
+        });
+
+        async function loadLeaveTypes() {
+            const data = await API.get('/leaves/types');
+            if (data && data.leave_types) {
+                const select = document.getElementById('leaveType');
+                select.innerHTML = data.leave_types.map(t => `<option value="${t.id}">${t.name} (${t.max_days_per_year} days/year)</option>`).join('');
+            }
+        }
+
+        async function loadLeaveBalance() {
+            const data = await API.get('/leaves/balance');
+            if (data && data.balances) {
+                document.getElementById('leaveBalance').innerHTML = data.balances.map(b => `
+                    <div class="p-3 mb-2 bg-gray-50 rounded flex justify-between items-center">
+                        <div>
+                            <strong>${b.leave_type?.name || 'Unknown'}</strong>
+                            <p class="text-sm text-gray-500">Code: ${b.leave_type?.code}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-500">Balance</p>
+                            <p class="text-xl font-bold ${b.balance_days <= 2 ? 'text-red-600' : 'text-green-600'}">${b.balance_days} days</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function loadEmployees() {
+            const user = Auth.getUser();
+            if (!Auth.isAdmin() && !Auth.isHR()) return;
+            const data = await API.get('/employees?per_page=200');
+            if (data && data.employees) {
+                const select = document.getElementById('employeeSelect');
+                select.innerHTML = '<option value="">Select Employee...</option>' +
+                    data.employees.map(e => `<option value="${e.id}">${e.employee_code} - ${e.first_name} ${e.last_name || ''}</option>`).join('');
+            }
+        }
+
+        async function loadLeaves() {
+            let url = '/leaves?';
+            const status = document.getElementById('statusFilter').value;
+            if (status) url += `status=${status}&`;
+
+            const data = await API.get(url);
+            if (data && data.leaves) {
+                const tbody = document.getElementById('leavesBody');
+                if (data.leaves.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-gray-500">No leave records</td></tr>';
+                    return;
+                }
+
+                const isHR = Auth.isAdmin() || Auth.isHR();
+                tbody.innerHTML = data.leaves.map(l => `
+                    <tr>
+                        <td><strong>${l.leave_type?.name || '-'}</strong></td>
+                        <td>${UI.formatDate(l.start_date)}</td>
+                        <td>${UI.formatDate(l.end_date)}</td>
+                        <td>${l.total_days}</td>
+                        <td class="truncate max-w-xs">${l.reason || '-'}</td>
+                        <td>${UI.getStatusBadge(l.status)}</td>
+                        <td>
+                            ${isHR && l.status === 'pending' ? `
+                                <button onclick="approveLeave(${l.id})" class="btn btn-success btn-sm">Approve</button>
+                                <button onclick="rejectLeave(${l.id})" class="btn btn-danger btn-sm">Reject</button>
+                            ` : '-'}
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        document.getElementById('leaveForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = Auth.getUser();
+            const empGroup = document.getElementById('employeeFieldGroup');
+            const empSelect = document.getElementById('employeeSelect');
+            const employeeId = (empGroup.style.display !== 'none' && empSelect.value) ? parseInt(empSelect.value) : user.employee_id;
+            const data = {
+                employee_id: employeeId,
+                leave_type_id: parseInt(document.getElementById('leaveType').value),
+                start_date: document.getElementById('startDate').value,
+                end_date: document.getElementById('endDate').value,
+                reason: document.getElementById('leaveReason').value
+            };
+
+            const response = await API.post('/leaves/apply', data);
+            if (response && response.error) {
+                UI.showAlert(response.error, 'danger');
+            } else {
+                UI.showAlert('Leave application submitted', 'success');
+                e.target.reset();
+                await Promise.all([loadLeaveBalance(), loadLeaves()]);
+            }
+        });
+
+        async function approveLeave(id) {
+            const response = await API.post(`/leaves/${id}/approve`);
+            if (response && response.error) {
+                UI.showAlert(response.error, 'danger');
+            } else {
+                UI.showAlert('Leave approved', 'success');
+                loadLeaves();
+            }
+        }
+
+        async function rejectLeave(id) {
+            const reason = prompt('Rejection reason:');
+            const response = await API.post(`/leaves/${id}/reject`, { reason });
+            if (response && response.error) {
+                UI.showAlert(response.error, 'danger');
+            } else {
+                UI.showAlert('Leave rejected', 'success');
+                loadLeaves();
+            }
+        }
+    </script>
+</body>
+</html>

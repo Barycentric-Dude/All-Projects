@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula Designer - PayCorp Payroll</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header"><h2>PayCorp</h2><p>Payroll Management System</p></div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>Dashboard</a>
+            <a href="/employees"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>Employees</a>
+            <a href="/attendance"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>Attendance</a>
+            <a href="/leaves"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>Leave Management</a>
+            <div class="sidebar-section">Payroll</div>
+            <a href="/formula-designer" class="active"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>Formula Designer</a>
+            <a href="/payroll"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>Payroll Processing</a>
+            <a href="/my-payslips"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>Payslips</a>
+            <div class="sidebar-section">More</div>
+            <a href="/reimbursements"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"></path></svg>Reimbursements</a>
+            <a href="/reports"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>Reports</a>
+            <a href="/my-profile"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>My Profile</a>
+            <a href="#" onclick="logout(); return false;"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4V7a2 2 0 00-2-2h-4"></path></svg>Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <h1 class="text-xl font-semibold text-gray-800">Formula Designer</h1>
+            <div class="flex items-center gap-4">
+                <span id="userName" class="text-sm text-gray-600"></span>
+                <a href="/dashboard" class="btn btn-outline btn-sm">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div id="alertContainer"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Formula Editor -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 id="editorTitle">Add Component</h3>
+                        <button onclick="resetForm()" class="btn btn-outline btn-sm">New</button>
+                    </div>
+                    <form id="formulaForm" class="space-y-4">
+                        <input type="hidden" id="componentId">
+                        <div class="form-group">
+                            <label>Name *</label>
+                            <input type="text" id="compName" required class="form-control" placeholder="e.g., Basic Salary">
+                        </div>
+                        <div class="form-group">
+                            <label>Code *</label>
+                            <input type="text" id="compCode" required class="form-control" placeholder="e.g., BASIC" maxlength="50">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Type *</label>
+                                <select id="compType" required class="form-control">
+                                    <option value="earning">Earning</option>
+                                    <option value="deduction">Deduction</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <input type="text" id="compCategory" class="form-control" placeholder="e.g., statutory, allowance">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Formula *</label>
+                            <div class="relative">
+                                <textarea id="compFormula" required class="form-control font-mono text-sm h-24" placeholder="e.g., CTC * 0.40"></textarea>
+                                <button type="button" onclick="validateFormula()" class="absolute top-2 right-2 btn btn-outline btn-sm">Validate</button>
+                            </div>
+                            <div id="formulaValidation" class="mt-1 text-sm"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Sequence Order</label>
+                            <input type="number" id="compSequence" value="0" min="0" class="form-control">
+                        </div>
+                        <div class="flex gap-2">
+                            <label class="flex items-center gap-2">
+                                <input type="checkbox" id="compMandatory" class="rounded">
+                                <span class="text-sm">Mandatory</span>
+                            </label>
+                            <label class="flex items-center gap-2">
+                                <input type="checkbox" id="compActive" checked class="rounded">
+                                <span class="text-sm">Active</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="compDescription" class="form-control h-16" placeholder="Component description..."></textarea>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="submit" class="btn btn-primary">Save Component</button>
+                            <button type="button" onclick="testFormula()" class="btn btn-success">Test Formula</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Components List -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Test Results -->
+                    <div id="testResults" class="card hidden">
+                        <div class="card-header"><h3>Test Results</h3></div>
+                        <div id="testResultsContent"></div>
+                    </div>
+
+                    <!-- Components List -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Salary Components</h3>
+                            <div class="flex gap-2">
+                                <select id="filterType" onchange="loadComponents()" class="form-control w-32">
+                                    <option value="">All</option>
+                                    <option value="earning">Earnings</option>
+                                    <option value="deduction">Deductions</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Formula</th><th>Sequence</th><th>Actions</th></tr></thead>
+                                <tbody id="componentsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Quick Reference -->
+                    <div class="card">
+                        <div class="card-header"><h3>Formula Reference</h3></div>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <h4 class="font-semibold mb-2">Variables</h4>
+                                <ul class="space-y-1 text-gray-600">
+                                    <li><code class="bg-gray-100 px-1 rounded">CTC</code> - Monthly CTC</li>
+                                    <li><code class="bg-gray-100 px-1 rounded">BASIC</code> - Basic Salary</li>
+                                    <li><code class="bg-gray-100 px-1 rounded">GROSS</code> - Gross Salary</li>
+                                    <li><code class="bg-gray-100 px-1 rounded">DAYS_WORKED</code> - Working days</li>
+                                    <li><code class="bg-gray-100 px-1 rounded">state</code> - Employee state</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Functions</h4>
+                                <ul class="space-y-1 text-gray-600">
+                                    <li><code class="bg-gray-100 px-1 rounded">MIN(a, b)</code> - Minimum value</li>
+                                    <li><code class="bg-gray-100 px-1 rounded">MAX(a, b)</code> - Maximum value</li>
+                                    <li><code class="bg-gray-100 px-1 rounded">ROUND(x)</code> - Round to integer</li>
+                                    <li><code class="bg-gray-100 px-1 rounded">IF(cond, t, f)</code> - Conditional</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-gray-50 rounded text-sm">
+                            <h4 class="font-semibold mb-2">Sample Formulas</h4>
+                            <ul class="space-y-1 text-gray-600">
+                                <li><code class="bg-white px-1 rounded">CTC * 0.40</code> - 40% of CTC</li>
+                                <li><code class="bg-white px-1 rounded">BASIC * 0.50</code> - 50% of Basic</li>
+                                <li><code class="bg-white px-1 rounded">MIN(BASIC * 0.12, 1800)</code> - PF with cap</li>
+                                <li><code class="bg-white px-1 rounded">IF(GROSS < 21000, GROSS * 0.0075, 0)</code> - ESI condition</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Test Modal -->
+    <div id="testModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Test Formula</h3>
+                <button onclick="UI.hideModal('testModal')" class="text-gray-400 hover:text-gray-600"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            </div>
+            <div class="modal-body">
+                <div id="testModalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!Auth.isAuthenticated()) { window.location.href = '/'; return; }
+            if (!Auth.isAdmin() && !Auth.isHR()) { window.location.href = '/my-profile'; return; }
+
+            const user = Auth.getUser();
+            document.getElementById('userName').textContent = user.username;
+
+            loadComponents();
+        });
+
+        async function loadComponents() {
+            const type = document.getElementById('filterType').value;
+            const url = type ? `/salary-components?type=${type}` : '/salary-components';
+            const data = await API.get(url);
+
+            if (data && data.components) {
+                const tbody = document.getElementById('componentsBody');
+                tbody.innerHTML = data.components.map(comp => `
+                    <tr>
+                        <td><code class="bg-gray-100 px-2 py-1 rounded text-sm">${comp.code}</code></td>
+                        <td>${comp.name}</td>
+                        <td>${UI.getStatusBadge(comp.type === 'earning' ? 'active' : 'rejected')}</td>
+                        <td class="font-mono text-sm truncate max-w-xs">${comp.formula}</td>
+                        <td>${comp.sequence_order}</td>
+                        <td class="flex gap-2">
+                            <button onclick="editComponent(${comp.id})" class="btn btn-outline btn-sm">Edit</button>
+                            <button onclick="deleteComponent(${comp.id})" class="btn btn-danger btn-sm">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        async function validateFormula() {
+            const formula = document.getElementById('compFormula').value;
+            if (!formula) return;
+
+            const data = await API.post('/salary-components/validate-formula', { formula });
+            const el = document.getElementById('formulaValidation');
+
+            if (data && data.valid) {
+                el.innerHTML = '<span class="text-green-600">Valid formula</span>';
+                if (data.dependencies?.length > 0) {
+                    el.innerHTML += `<br><span class="text-gray-500">Dependencies: ${data.dependencies.join(', ')}</span>`;
+                }
+            } else {
+                el.innerHTML = `<span class="text-red-600">Invalid: ${data?.error || 'Unknown error'}</span>`;
+            }
+        }
+
+        async function testFormula() {
+            const formula = document.getElementById('compFormula').value;
+            if (!formula) {
+                UI.showAlert('Enter a formula first', 'warning');
+                return;
+            }
+
+            const variables = {
+                CTC: 50000,
+                BASIC: 20000,
+                HRA: 10000,
+                GROSS: 35000,
+                DAYS_WORKED: 22,
+                state: 'Maharashtra'
+            };
+
+            const data = await API.post('/salary-components/test-formula', { formula, variables });
+            
+            const results = document.getElementById('testResults');
+            const content = document.getElementById('testResultsContent');
+            results.classList.remove('hidden');
+
+            if (data && data.valid !== false) {
+                content.innerHTML = `
+                    <div class="p-4 bg-green-50 rounded">
+                        <p class="font-semibold text-green-800">Result: ${UI.formatCurrency(data.result)}</p>
+                        <p class="text-sm text-green-600 mt-2">Formula: ${formula}</p>
+                    </div>
+                    <div class="mt-4">
+                        <h4 class="font-semibold mb-2">Test Variables Used:</h4>
+                        <div class="grid grid-cols-3 gap-2 text-sm">
+                            ${Object.entries(variables).map(([k, v]) => `<div class="p-2 bg-gray-50 rounded"><code>${k}</code> = ${v}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                content.innerHTML = `<div class="p-4 bg-red-50 rounded"><p class="text-red-600">Error: ${data?.error || 'Evaluation failed'}</p></div>`;
+            }
+        }
+
+        async function editComponent(id) {
+            const data = await API.get(`/salary-components/${id}`);
+            if (data && data.component) {
+                const comp = data.component;
+                document.getElementById('editorTitle').textContent = 'Edit Component';
+                document.getElementById('componentId').value = comp.id;
+                document.getElementById('compName').value = comp.name;
+                document.getElementById('compCode').value = comp.code;
+                document.getElementById('compType').value = comp.type;
+                document.getElementById('compCategory').value = comp.category || '';
+                document.getElementById('compFormula').value = comp.formula;
+                document.getElementById('compSequence').value = comp.sequence_order;
+                document.getElementById('compMandatory').checked = comp.is_mandatory;
+                document.getElementById('compActive').checked = comp.is_active;
+                document.getElementById('compDescription').value = comp.description || '';
+                window.scrollTo(0, 0);
+            }
+        }
+
+        document.getElementById('formulaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('componentId').value;
+            const btn = e.target.querySelector('button[type="submit"]');
+            UI.showLoading(btn);
+
+            const data = {
+                name: document.getElementById('compName').value,
+                code: document.getElementById('compCode').value,
+                type: document.getElementById('compType').value,
+                category: document.getElementById('compCategory').value,
+                formula: document.getElementById('compFormula').value,
+                sequence_order: parseInt(document.getElementById('compSequence').value),
+                is_mandatory: document.getElementById('compMandatory').checked,
+                is_active: document.getElementById('compActive').checked,
+                description: document.getElementById('compDescription').value
+            };
+
+            let response;
+            if (id) {
+                response = await API.put(`/salary-components/${id}`, data);
+            } else {
+                response = await API.post('/salary-components', data);
+            }
+
+            UI.hideLoading(btn);
+
+            if (response && response.error) {
+                UI.showAlert(response.error, 'danger');
+            } else {
+                UI.showAlert(id ? 'Component updated' : 'Component created', 'success');
+                loadComponents();
+                resetForm();
+            }
+        });
+
+        async function deleteComponent(id) {
+            if (!confirm('Deactivate this component?')) return;
+            const response = await API.delete(`/salary-components/${id}`);
+            if (response && response.error) {
+                UI.showAlert(response.error, 'danger');
+            } else {
+                UI.showAlert('Component deactivated', 'success');
+                loadComponents();
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('editorTitle').textContent = 'Add Component';
+            document.getElementById('formulaForm').reset();
+            document.getElementById('componentId').value = '';
+            document.getElementById('compActive').checked = true;
+        }
+    </script>
+</body>
+</html>

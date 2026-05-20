@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Types - PayCorp Payroll</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header"><h2>PayCorp</h2><p>Payroll Management System</p></div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>Dashboard</a>
+            <a href="/employees"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>Employees</a>
+            <a href="/attendance"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>Attendance</a>
+            <a href="/leaves"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>Leave Management</a>
+            <div class="sidebar-section">Payroll</div>
+            <a href="/formula-designer"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>Formula Designer</a>
+            <a href="/payroll"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>Payroll Processing</a>
+            <a href="/my-payslips"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>Payslips</a>
+            <div class="sidebar-section">More</div>
+            <a href="/reimbursements"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"></path></svg>Reimbursements</a>
+            <a href="/reports"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>Reports</a>
+            <a href="/settings/leave-types" class="active"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>Settings</a>
+            <a href="/my-profile"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>My Profile</a>
+            <a href="#" onclick="logout(); return false;"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4V7a2 2 0 00-2-2h-4"></path></svg>Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <h1 class="text-xl font-semibold text-gray-800">Settings - Leave Types</h1>
+            <div class="flex items-center gap-4">
+                <span id="userName" class="text-sm text-gray-600"></span>
+                <a href="/leaves" class="btn btn-outline btn-sm">Back to Leaves</a>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div id="alertContainer"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="card lg:col-span-2">
+                    <div class="card-header">
+                        <h3>Leave Types</h3>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>Code</th><th>Name</th><th>Max Days/Year</th><th>Paid</th><th>Carry Forward</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody id="leaveTypesBody">
+                                <tr><td colspan="7" class="text-center py-8">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><h3 id="formTitle">Add Leave Type</h3></div>
+                    <form id="leaveTypeForm" class="space-y-4">
+                        <input type="hidden" id="editId" value="">
+                        <div class="form-group">
+                            <label>Code <span class="text-red-500">*</span></label>
+                            <input type="text" id="ltCode" required maxlength="10" class="form-control" placeholder="e.g. CL">
+                        </div>
+                        <div class="form-group">
+                            <label>Name <span class="text-red-500">*</span></label>
+                            <input type="text" id="ltName" required class="form-control" placeholder="e.g. Casual Leave">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="ltDescription" class="form-control h-16" placeholder="Optional description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Max Days Per Year <span class="text-red-500">*</span></label>
+                            <input type="number" id="ltMaxDays" required min="1" class="form-control" value="12">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Carry Forward Allowed</label>
+                                <select id="ltCarryForward" class="form-control">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Max Carry Forward Days</label>
+                                <input type="number" id="ltCarryDays" min="0" class="form-control" value="0">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Is Paid</label>
+                                <select id="ltIsPaid" class="form-control">
+                                    <option value="1">Yes</option>
+                                    <option value="0">No</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Requires Approval</label>
+                                <select id="ltApproval" class="form-control">
+                                    <option value="1">Yes</option>
+                                    <option value="0">No</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="submit" class="btn btn-primary flex-1">Save</button>
+                            <button type="button" onclick="resetForm()" class="btn btn-outline">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!Auth.isAuthenticated()) { window.location.href = '/'; return; }
+
+            const user = Auth.getUser();
+            if (!Auth.isAdmin() && !Auth.isHR()) { window.location.href = '/dashboard'; return; }
+
+            document.getElementById('userName').textContent = user.username;
+            loadLeaveTypes();
+        });
+
+        async function loadLeaveTypes() {
+            const data = await API.get('/leaves/types?all=true');
+            if (data && data.leave_types) {
+                document.getElementById('leaveTypesBody').innerHTML = data.leave_types.map(lt => `
+                    <tr>
+                        <td><strong>${lt.code}</strong></td>
+                        <td>${lt.name}</td>
+                        <td>${lt.max_days_per_year}</td>
+                        <td>${lt.is_paid ? '<span class="badge badge-success">Paid</span>' : '<span class="badge badge-gray">Unpaid</span>'}</td>
+                        <td>${lt.carry_forward_allowed ? `${lt.max_carry_forward_days} days` : '-'}</td>
+                        <td>${lt.is_active ? '<span class="badge badge-success">Active</span>' : '<span class="badge badge-danger">Inactive</span>'}</td>
+                        <td class="flex gap-2">
+                            <button onclick="editLeaveType(${lt.id})" class="btn btn-outline btn-sm">Edit</button>
+                            ${lt.is_active ? `<button onclick="deactivateLeaveType(${lt.id})" class="btn btn-danger btn-sm">Deactivate</button>` : ''}
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('editId').value = '';
+            document.getElementById('ltCode').value = '';
+            document.getElementById('ltName').value = '';
+            document.getElementById('ltDescription').value = '';
+            document.getElementById('ltMaxDays').value = '12';
+            document.getElementById('ltCarryForward').value = '0';
+            document.getElementById('ltCarryDays').value = '0';
+            document.getElementById('ltIsPaid').value = '1';
+            document.getElementById('ltApproval').value = '1';
+            document.getElementById('formTitle').textContent = 'Add Leave Type';
+        }
+
+        async function editLeaveType(id) {
+            const data = await API.get(`/leaves/types?all=true`);
+            if (data && data.leave_types) {
+                const lt = data.leave_types.find(t => t.id === id);
+                if (!lt) return;
+                document.getElementById('editId').value = lt.id;
+                document.getElementById('ltCode').value = lt.code;
+                document.getElementById('ltName').value = lt.name;
+                document.getElementById('ltDescription').value = lt.description || '';
+                document.getElementById('ltMaxDays').value = lt.max_days_per_year;
+                document.getElementById('ltCarryForward').value = lt.carry_forward_allowed ? '1' : '0';
+                document.getElementById('ltCarryDays').value = lt.max_carry_forward_days || 0;
+                document.getElementById('ltIsPaid').value = lt.is_paid ? '1' : '0';
+                document.getElementById('ltApproval').value = lt.requires_approval ? '1' : '0';
+                document.getElementById('formTitle').textContent = 'Edit Leave Type';
+            }
+        }
+
+        document.getElementById('leaveTypeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('editId').value;
+            const payload = {
+                name: document.getElementById('ltName').value,
+                code: document.getElementById('ltCode').value,
+                description: document.getElementById('ltDescription').value,
+                max_days_per_year: parseInt(document.getElementById('ltMaxDays').value),
+                carry_forward_allowed: document.getElementById('ltCarryForward').value === '1',
+                max_carry_forward_days: parseInt(document.getElementById('ltCarryDays').value) || 0,
+                is_paid: document.getElementById('ltIsPaid').value === '1',
+                requires_approval: document.getElementById('ltApproval').value === '1'
+            };
+
+            let response;
+            if (editId) {
+                response = await API.put(`/leaves/types/${editId}`, payload);
+            } else {
+                response = await API.post('/leaves/types', payload);
+            }
+
+            if (response && response.error) {
+                UI.showAlert(response.error, 'danger');
+            } else {
+                UI.showAlert(editId ? 'Leave type updated' : 'Leave type created', 'success');
+                resetForm();
+                loadLeaveTypes();
+            }
+        });
+
+        async function deactivateLeaveType(id) {
+            if (!confirm('Deactivate this leave type?')) return;
+            const response = await API.delete(`/leaves/types/${id}`);
+            if (response && response.error) {
+                UI.showAlert(response.error, 'danger');
+            } else {
+                UI.showAlert('Leave type deactivated', 'success');
+                loadLeaveTypes();
+            }
+        }
+    </script>
+</body>
+</html>

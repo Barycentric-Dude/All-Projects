@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - PayCorp Payroll</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <style>
+        .attendance-grid {
+            border-collapse: collapse;
+            font-size: 0.75rem;
+        }
+        .attendance-grid th, .attendance-grid td {
+            border: 1px solid #e5e7eb;
+            padding: 4px;
+            text-align: center;
+            min-width: 32px;
+        }
+        .attendance-grid th {
+            background: #f9fafb;
+            font-weight: 600;
+        }
+        .attendance-grid th.employee-col {
+            min-width: 180px;
+            text-align: left;
+            padding-left: 12px;
+            position: sticky;
+            left: 0;
+            background: #f9fafb;
+            z-index: 10;
+        }
+        .attendance-grid td.employee-col {
+            text-align: left;
+            padding-left: 12px;
+            position: sticky;
+            left: 0;
+            background: white;
+            z-index: 5;
+            font-weight: 500;
+        }
+        .attendance-grid th.day-header {
+            font-weight: 500;
+        }
+        .attendance-grid th.weekend {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .attendance-grid th.holiday {
+            background: #fecaca;
+            color: #991b1b;
+        }
+        .attendance-grid th.today {
+            background: #bfdbfe;
+            color: #1e40af;
+        }
+        .attendance-grid td.weekend {
+            background: #fffbeb;
+        }
+        .attendance-grid td.holiday {
+            background: #fef2f2;
+        }
+        .status-cell {
+            cursor: pointer;
+            user-select: none;
+            height: 28px;
+            width: 28px;
+        }
+        .status-cell:hover {
+            background: #e5e7eb !important;
+        }
+        .status-cell.present {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status-cell.absent {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .status-cell.half_day {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .status-icon {
+            font-size: 1rem;
+            line-height: 1;
+        }
+        .grid-container {
+            overflow: auto;
+            max-height: calc(100vh - 280px);
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border: 1px solid #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+        #saveStatus {
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header"><h2>PayCorp</h2><p>Payroll Management System</p></div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>Dashboard</a>
+            <a href="/employees"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>Employees</a>
+            <a href="/attendance" class="active"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>Attendance</a>
+            <a href="/leaves"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>Leave Management</a>
+            <div class="sidebar-section">Payroll</div>
+            <a href="/formula-designer"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>Formula Designer</a>
+            <a href="/payroll"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>Payroll Processing</a>
+            <a href="/my-payslips"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>Payslips</a>
+            <div class="sidebar-section">More</div>
+            <a href="/reimbursements"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"></path></svg>Reimbursements</a>
+            <a href="/reports"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>Reports</a>
+            <a href="/my-profile"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>My Profile</a>
+            <a href="#" onclick="logout(); return false;"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4V7a2 2 0 00-2-2h-4"></path></svg>Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <h1 class="text-xl font-semibold text-gray-800">Attendance Management</h1>
+            <div class="flex items-center gap-4">
+                <span id="userName" class="text-sm text-gray-600"></span>
+                <a href="/dashboard" class="btn btn-outline btn-sm">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div id="alertContainer"></div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Monthly Attendance Grid</h3>
+                    <div class="flex items-center gap-3">
+                        <select id="monthSelect" class="form-control w-28">
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                        <select id="yearSelect" class="form-control w-24"></select>
+                        <button onclick="loadGrid()" class="btn btn-primary btn-sm">Load</button>
+                    </div>
+                </div>
+
+                <div class="p-4 border-b bg-gray-50">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-medium text-gray-700">Legend:</span>
+                            <div class="legend-item">
+                                <div class="legend-box bg-green-100 text-green-800">✓</div>
+                                <span class="text-xs text-gray-600">Present</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-box bg-red-100 text-red-800">✗</div>
+                                <span class="text-xs text-gray-600">Absent</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-box bg-yellow-100 text-yellow-800">½</div>
+                                <span class="text-xs text-gray-600">Half Day</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-box bg-white"></div>
+                                <span class="text-xs text-gray-600">Blank</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="saveStatus" class="text-sm text-gray-500 opacity-0"></span>
+                            <button onclick="markAllPresent()" class="btn btn-outline btn-xs">Mark All Present</button>
+                            <button onclick="clearAll()" class="btn btn-outline btn-xs">Clear All</button>
+                            <button onclick="saveGrid()" id="saveBtn" class="btn btn-success btn-sm">
+                                <svg class="inline w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                Save Attendance
+                            </button>
+                            <button onclick="downloadTemplate()" class="btn btn-outline btn-sm">
+                                <svg class="inline w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                Download Template
+                            </button>
+                            <label class="btn btn-outline btn-sm cursor-pointer">
+                                <svg class="inline w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                Upload Excel
+                                <input type="file" accept=".xlsx,.xls" class="hidden" onchange="uploadExcel(this)">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-container">
+                    <table class="attendance-grid" id="attendanceGrid">
+                        <thead id="gridHead">
+                            <tr><td colspan="100%" class="text-center py-8 text-gray-500">Select month and year, then click Load</td></tr>
+                        </thead>
+                        <tbody id="gridBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        let gridData = null;
+        let cellStates = {};
+        let isSaving = false;
+
+        const MONTHS = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!Auth.isAuthenticated()) { window.location.href = '/'; return; }
+
+            const user = Auth.getUser();
+            document.getElementById('userName').textContent = user.username;
+
+            const now = new Date();
+            document.getElementById('monthSelect').value = now.getMonth() + 1;
+
+            const yearSelect = document.getElementById('yearSelect');
+            for (let y = now.getFullYear() - 2; y <= now.getFullYear() + 1; y++) {
+                const opt = document.createElement('option');
+                opt.value = y;
+                opt.textContent = y;
+                if (y === now.getFullYear()) opt.selected = true;
+                yearSelect.appendChild(opt);
+            }
+
+            loadGrid();
+        });
+
+        async function loadGrid() {
+            const month = parseInt(document.getElementById('monthSelect').value);
+            const year = parseInt(document.getElementById('yearSelect').value);
+
+            const tbody = document.getElementById('gridBody');
+            tbody.innerHTML = '<tr><td class="text-center py-8 text-gray-500">Loading...</td></tr>';
+
+            try {
+                const data = await API.get(`/attendance/grid?month=${month}&year=${year}`);
+                if (!data || !data.employees) {
+                    showAlert('Failed to load attendance data', 'error');
+                    return;
+                }
+
+                gridData = data;
+                cellStates = {};
+
+                for (const emp of data.employees) {
+                    for (let day = 1; day <= data.days_in_month; day++) {
+                        const key = `${emp.employee_id}-${day}`;
+                        const record = emp.days[day];
+                        cellStates[key] = record ? record.status : '';
+                    }
+                }
+
+                renderGrid();
+            } catch (err) {
+                showAlert('Error loading attendance: ' + err.message, 'error');
+            }
+        }
+
+        function renderGrid() {
+            const data = gridData;
+            if (!data) return;
+
+            const today = new Date();
+            const isCurrentMonth = today.getMonth() + 1 === data.month && today.getFullYear() === data.year;
+            const todayDay = isCurrentMonth ? today.getDate() : 0;
+
+            const holidayDays = {};
+            data.holidays.forEach(h => { holidayDays[h.day] = h.name; });
+
+            const weekendDays = new Set(data.weekends);
+
+            let headHtml = '<tr>';
+            headHtml += '<th class="employee-col">Employee</th>';
+
+            for (let day = 1; day <= data.days_in_month; day++) {
+                let classes = 'day-header';
+                let title = `Day ${day}`;
+
+                if (day === todayDay) classes += ' today';
+                if (holidayDays[day]) {
+                    classes += ' holiday';
+                    title = `${holidayDays[day]}`;
+                } else if (weekendDays.has(day)) {
+                    classes += ' weekend';
+                }
+
+                headHtml += `<th class="${classes}" title="${title}">${day}</th>`;
+            }
+            headHtml += '</tr>';
+            document.getElementById('gridHead').innerHTML = headHtml;
+
+            let bodyHtml = '';
+            for (const emp of data.employees) {
+                bodyHtml += '<tr>';
+                bodyHtml += `<td class="employee-col">${emp.employee_code} - ${emp.name}</td>`;
+
+                for (let day = 1; day <= data.days_in_month; day++) {
+                    const key = `${emp.employee_id}-${day}`;
+                    const state = cellStates[key] || '';
+
+                    let tdClasses = 'status-cell';
+                    if (holidayDays[day]) tdClasses += ' holiday';
+                    else if (weekendDays.has(day)) tdClasses += ' weekend';
+
+                    if (state === 'present') tdClasses += ' present';
+                    else if (state === 'absent') tdClasses += ' absent';
+                    else if (state === 'half_day') tdClasses += ' half_day';
+
+                    let icon = '';
+                    if (state === 'present') icon = '<span class="status-icon">✓</span>';
+                    else if (state === 'absent') icon = '<span class="status-icon">✗</span>';
+                    else if (state === 'half_day') icon = '<span class="status-icon">½</span>';
+
+                    bodyHtml += `<td class="${tdClasses}" data-key="${key}" onclick="toggleCell(this)">${icon}</td>`;
+                }
+                bodyHtml += '</tr>';
+            }
+            document.getElementById('gridBody').innerHTML = bodyHtml;
+        }
+
+        function toggleCell(td) {
+            const key = td.dataset.key;
+            const current = cellStates[key] || '';
+
+            let next;
+            if (current === '') next = 'present';
+            else if (current === 'present') next = 'absent';
+            else if (current === 'absent') next = 'half_day';
+            else next = '';
+
+            cellStates[key] = next;
+
+            td.className = td.className.replace(/present|absent|half_day/g, '').trim();
+            if (next === 'present') td.classList.add('present');
+            else if (next === 'absent') td.classList.add('absent');
+            else if (next === 'half_day') td.classList.add('half_day');
+
+            td.innerHTML = next === 'present' ? '<span class="status-icon">✓</span>' :
+                          next === 'absent' ? '<span class="status-icon">✗</span>' :
+                          next === 'half_day' ? '<span class="status-icon">½</span>' : '';
+        }
+
+        function markAllPresent() {
+            const data = gridData;
+            if (!data) return;
+
+            for (const emp of data.employees) {
+                for (let day = 1; day <= data.days_in_month; day++) {
+                    const key = `${emp.employee_id}-${day}`;
+                    if (cellStates[key] === '') {
+                        cellStates[key] = 'present';
+                    }
+                }
+            }
+            renderGrid();
+            showStatus('Marked all blank cells as present');
+        }
+
+        function clearAll() {
+            const data = gridData;
+            if (!data) return;
+
+            for (const emp of data.employees) {
+                for (let day = 1; day <= data.days_in_month; day++) {
+                    const key = `${emp.employee_id}-${day}`;
+                    cellStates[key] = '';
+                }
+            }
+            renderGrid();
+            showStatus('Cleared all cells');
+        }
+
+        async function saveGrid() {
+            if (isSaving || !gridData) return;
+            isSaving = true;
+
+            const saveBtn = document.getElementById('saveBtn');
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<svg class="inline w-4 h-4 mr-1 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Saving...';
+
+            const entries = [];
+            for (const key in cellStates) {
+                const [employeeId, day] = key.split('-');
+                entries.push({
+                    employee_id: parseInt(employeeId),
+                    day: parseInt(day),
+                    status: cellStates[key]
+                });
+            }
+
+            try {
+                const result = await API.post('/attendance/grid', {
+                    entries: entries,
+                    month: gridData.month,
+                    year: gridData.year
+                });
+
+                showAlert(`Attendance saved! Created: ${result.created}, Updated: ${result.updated}, Deleted: ${result.deleted}`, 'success');
+            } catch (err) {
+                showAlert('Error saving: ' + err.message, 'error');
+            } finally {
+                isSaving = false;
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = '<svg class="inline w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Save Attendance';
+            }
+        }
+
+        function showStatus(msg) {
+            const el = document.getElementById('saveStatus');
+            el.textContent = msg;
+            el.style.opacity = '1';
+            setTimeout(() => { el.style.opacity = '0'; }, 2000);
+        }
+
+        function showAlert(msg, type) {
+            const container = document.getElementById('alertContainer');
+            const colors = type === 'success' ? 'bg-green-100 border-green-400 text-green-700' :
+                          type === 'error' ? 'bg-red-100 border-red-400 text-red-700' :
+                          'bg-blue-100 border-blue-400 text-blue-700';
+            container.innerHTML = `<div class="alert ${colors} border px-4 py-3 rounded mb-4">${msg}</div>`;
+            setTimeout(() => { container.innerHTML = ''; }, 5000);
+        }
+
+        function downloadTemplate() {
+            const month = document.getElementById('monthSelect').value;
+            const year = document.getElementById('yearSelect').value;
+            const token = Auth.getToken();
+            const url = `/api/attendance/template?month=${month}&year=${year}`;
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', url, true);
+            xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+            xhr.responseType = 'blob';
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    const blob = xhr.response;
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = `attendance_template_${month}_${year}.xlsx`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(link.href);
+                    showAlert('Template downloaded successfully', 'success');
+                } else {
+                    showAlert('Failed to download template', 'error');
+                }
+            };
+            xhr.onerror = () => showAlert('Network error downloading template', 'error');
+            xhr.send();
+        }
+
+        function uploadExcel(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const month = document.getElementById('monthSelect').value;
+            const year = document.getElementById('yearSelect').value;
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('month', month);
+            formData.append('year', year);
+
+            const token = Auth.getToken();
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', '/api/attendance/upload', true);
+            xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+            xhr.upload.onprogress = function (e) {
+                if (e.lengthComputable) {
+                    const pct = Math.round((e.loaded / e.total) * 100);
+                    showStatus(`Uploading... ${pct}%`);
+                }
+            };
+            xhr.onload = function () {
+                input.value = '';
+                if (xhr.status === 200) {
+                    const data = JSON.parse(xhr.responseText);
+                    let msg = `Upload complete. Created: ${data.created}, Updated: ${data.updated}`;
+                    if (data.errors && data.errors.length) {
+                        msg += `. ${data.errors.length} error(s): ${data.errors.slice(0, 3).join('; ')}`;
+                    }
+                    showAlert(msg, data.errors && data.errors.length ? 'warning' : 'success');
+                    loadGrid();
+                } else {
+                    try {
+                        const data = JSON.parse(xhr.responseText);
+                        showAlert('Upload failed: ' + (data.error || xhr.statusText), 'error');
+                    } catch {
+                        showAlert('Upload failed: ' + xhr.statusText, 'error');
+                    }
+                }
+            };
+            xhr.onerror = () => { input.value = ''; showAlert('Network error during upload', 'error'); };
+            xhr.send(formData);
+        }
+    </script>
+</body>
+</html>

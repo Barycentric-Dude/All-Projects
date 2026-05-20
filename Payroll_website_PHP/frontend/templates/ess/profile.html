@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - PayCorp Payroll</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header"><h2>PayCorp</h2><p>Payroll Management System</p></div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>Dashboard</a>
+            <a href="/employees"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>Employees</a>
+            <a href="/attendance"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>Attendance</a>
+            <a href="/leaves"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>Leave Management</a>
+            <div class="sidebar-section">Payroll</div>
+            <a href="/formula-designer"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>Formula Designer</a>
+            <a href="/payroll"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>Payroll Processing</a>
+            <a href="/my-payslips"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>Payslips</a>
+            <div class="sidebar-section">More</div>
+            <a href="/reimbursements"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"></path></svg>Reimbursements</a>
+            <a href="/reports"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>Reports</a>
+            <a href="/my-profile" class="active"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>My Profile</a>
+            <a href="#" onclick="logout(); return false;"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4V7a2 2 0 00-2-2h-4"></path></svg>Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <h1 class="text-xl font-semibold text-gray-800">My Profile</h1>
+            <div class="flex items-center gap-4">
+                <span id="userName" class="text-sm text-gray-600"></span>
+                <a href="/dashboard" class="btn btn-outline btn-sm">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div id="alertContainer"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Personal Information -->
+                <div class="card">
+                    <div class="card-header"><h3>Personal Information</h3></div>
+                    <div id="personalInfo" class="space-y-3">
+                        <p class="text-gray-500">Loading...</p>
+                    </div>
+                </div>
+
+                <!-- Bank Details -->
+                <div class="card">
+                    <div class="card-header"><h3>Bank Details</h3></div>
+                    <div id="bankInfo" class="space-y-3">
+                        <p class="text-gray-500">Loading...</p>
+                    </div>
+                </div>
+
+                <!-- Employment Details -->
+                <div class="card">
+                    <div class="card-header"><h3>Employment Details</h3></div>
+                    <div id="employmentInfo" class="space-y-3">
+                        <p class="text-gray-500">Loading...</p>
+                    </div>
+                </div>
+
+                <!-- Government IDs -->
+                <div class="card">
+                    <div class="card-header"><h3>Government IDs</h3></div>
+                    <div id="govtInfo" class="space-y-3">
+                        <p class="text-gray-500">Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTC Breakdown -->
+            <div class="card mt-6">
+                <div class="card-header"><h3>CTC Breakdown (Monthly)</h3></div>
+                <div id="ctcBreakdown">
+                    <p class="text-gray-500">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!Auth.isAuthenticated()) { window.location.href = '/'; return; }
+
+            const user = Auth.getUser();
+            document.getElementById('userName').textContent = user.username;
+
+            if (user.employee_id) {
+                loadProfile(user.employee_id);
+                loadCTCBreakdown(user.employee_id);
+            }
+        });
+
+        async function loadProfile(empId) {
+            const data = await API.get(`/employees/${empId}`);
+            if (data && data.employee) {
+                const emp = data.employee;
+                
+                document.getElementById('personalInfo').innerHTML = createInfoGrid([
+                    ['Full Name', emp.full_name], ['Email', emp.email], ['Phone', emp.phone || '-'],
+                    ['Date of Birth', UI.formatDate(emp.date_of_birth)], ['Gender', emp.gender || '-'],
+                    ['Marital Status', emp.marital_status || '-'], ['Current City', emp.current_city || '-'],
+                    ['Current State', emp.current_state || '-']
+                ]);
+
+                document.getElementById('bankInfo').innerHTML = createInfoGrid([
+                    ['Bank Name', emp.bank_name || '-'], ['Account Number', emp.account_number || '-'],
+                    ['IFSC Code', emp.ifsc_code || '-'], ['Branch', emp.branch_name || '-']
+                ]);
+
+                document.getElementById('employmentInfo').innerHTML = createInfoGrid([
+                    ['Employee Code', emp.employee_code], ['Department', emp.department?.name || '-'],
+                    ['Designation', emp.designation?.name || '-'], ['Date of Joining', UI.formatDate(emp.date_of_joining)],
+                    ['Employment Type', emp.employment_type?.replace('_', ' ') || '-'], ['Status', emp.status],
+                    ['Annual CTC', UI.formatCurrency(emp.ctc)]
+                ]);
+
+                document.getElementById('govtInfo').innerHTML = createInfoGrid([
+                    ['PAN', emp.pan || '-'], ['Aadhaar', emp.aadhaar || '-'],
+                    ['UAN', emp.uan || '-'], ['ESI Number', emp.esi_number || '-']
+                ]);
+            }
+        }
+
+        async function loadCTCBreakdown(empId) {
+            const response = await API.post('/formula/simulate', { ctc: 50000 });
+            if (response && response.simulation) {
+                const sim = response.simulation;
+                let html = '<div class="grid grid-cols-2 gap-6"><div>';
+                html += '<h4 class="font-semibold text-green-700 mb-2">Earnings</h4>';
+                for (const [key, value] of Object.entries(sim.earnings)) {
+                    html += `<div class="flex justify-between py-1 border-b"><span>${key}</span><span>${UI.formatCurrency(value)}</span></div>`;
+                }
+                html += '</div><div><h4 class="font-semibold text-red-700 mb-2">Deductions</h4>';
+                for (const [key, value] of Object.entries(sim.deductions)) {
+                    html += `<div class="flex justify-between py-1 border-b"><span>${key}</span><span>${UI.formatCurrency(value)}</span></div>`;
+                }
+                html += `</div></div><div class="mt-4 p-3 bg-blue-50 rounded text-center font-bold text-lg">Net Monthly Salary: ${UI.formatCurrency(sim.net_salary)}</div>`;
+                document.getElementById('ctcBreakdown').innerHTML = html;
+            }
+        }
+
+        function createInfoGrid(items) {
+            return '<div class="grid grid-cols-2 gap-3">' + items.map(([label, value]) => 
+                `<div><span class="text-sm text-gray-500">${label}</span><p class="font-medium">${value || '-'}</p></div>`
+            ).join('') + '</div>';
+        }
+    </script>
+</body>
+</html>

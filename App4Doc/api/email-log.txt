@@ -1,0 +1,60 @@
+=== EMAIL LOG ===
+To: udaykarve@gmail.com
+Subject: Test OTP - Dr. Appointment System
+Body:
+<html><body style='font-family: Arial, sans-serif; padding: 20px;'>
+        <h2 style='color: #1e3a5f;'>Dr. Appointment System - Test OTP</h2>
+        <p>Dear Admin,</p>
+        <p>This is a test email to verify the OTP system is working.</p>
+        <div style='background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;'>
+            <p style='font-size: 24px; letter-spacing: 5px;'><strong>396316</strong></p>
+        </div>
+        <p>This OTP is valid for 10 minutes.</p>
+        <p>Best regards,<br>Dr. Appointment System</p>
+        </body></html>
+Time: 2026-04-27 15:01:53
+================
+
+=== EMAIL LOG ===
+To: test@gmail.com
+Subject: Test Subject
+Time: 2026-04-27 15:02:08
+Body:
+<p>Test body</p>
+===================
+
+=== EMAIL LOG ===
+To: udaykarve@gmail.com
+Subject: Test from System
+Time: 2026-04-27 15:43:16
+================
+<p>Test email</p>
+
+=== EMAIL ===
+To: doctorbhat969@gmail.com
+Subject: Test Email
+Time: 2026-04-27 15:48:04
+<p>This is a test from Dr. Appointment System!</p>
+============
+
+=== EMAIL ===
+To: doctorbhat969@gmail.com
+Subject: Dr. Appointment OTP Test
+Time: 2026-04-27 15:48:21
+================
+Your OTP is: 123456This is a test for email delivery.
+
+=== EMAIL ===
+To: doctorbhat969@gmail.com
+Subject: Dr. Appointment System - OTP Test
+Time: 2026-04-27 15:48:32
+================
+Your OTP is: 847291This is a test email from Dr. Appointment System.Valid for 10 minutes.
+
+=== EMAIL ===
+To: doctorbhat949@gmail.com
+Subject: Dr. Appointment Test
+Time: 2026-04-27 15:50:04
+================
+Test email to new address!
+

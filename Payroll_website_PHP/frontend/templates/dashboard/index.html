@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - PayCorp Payroll</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>PayCorp</h2>
+            <p>Payroll Management System</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard" class="active">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                Dashboard
+            </a>
+            <a href="/employees">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                Employees
+            </a>
+            <a href="/attendance">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                Attendance
+            </a>
+            <a href="/leaves">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                Leave Management
+            </a>
+            <div class="sidebar-section">Payroll</div>
+            <a href="/formula-designer">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                Formula Designer
+            </a>
+            <a href="/payroll">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                Payroll Processing
+            </a>
+            <a href="/my-payslips">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Payslips
+            </a>
+            <div class="sidebar-section">More</div>
+            <a href="/reimbursements">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"></path></svg>
+                Reimbursements
+            </a>
+            <a href="/reports">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Reports
+            </a>
+            <div class="sidebar-section">Admin</div>
+            <a href="/settings/leave-types">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                Leave Types
+            </a>
+            <a href="/settings/user-logins">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                User Logins
+            </a>
+            <a href="/my-profile">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                My Profile
+            </a>
+            <a href="#" onclick="logout(); return false;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m-8 8V7a2 2 0 012-2h4m6 2v2a2 2 0 01-2 2h-4"></path></svg>
+                Logout
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="flex items-center gap-4">
+                <button onclick="document.getElementById('sidebar').classList.toggle('open')" class="md:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <h1 class="text-xl font-semibold text-gray-800">Dashboard</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="userName" class="text-sm text-gray-600"></span>
+                <span id="userRole" class="badge badge-info"></span>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div id="alertContainer"></div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Total Employees</h4>
+                        <div class="stat-value" id="totalEmployees">-</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Monthly Payroll</h4>
+                        <div class="stat-value" id="monthlyPayroll">-</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Pending Leaves</h4>
+                        <div class="stat-value" id="pendingLeaves">-</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon danger">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Pending Claims</h4>
+                        <div class="stat-value" id="pendingClaims">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <div id="recentActivity">
+                        <p class="text-gray-500 text-sm">Loading...</p>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <a href="/leaves" class="p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition text-center">
+                            <svg class="w-8 h-8 mx-auto text-blue-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            <span class="text-sm font-medium text-blue-800">Apply Leave</span>
+                        </a>
+                        <a href="/my-payslips" class="p-4 bg-green-50 rounded-lg hover:bg-green-100 transition text-center">
+                            <svg class="w-8 h-8 mx-auto text-green-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <span class="text-sm font-medium text-green-800">View Payslips</span>
+                        </a>
+                        <a href="/attendance" class="p-4 bg-yellow-50 rounded-lg hover:bg-yellow-100 transition text-center">
+                            <svg class="w-8 h-8 mx-auto text-yellow-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            <span class="text-sm font-medium text-yellow-800">My Attendance</span>
+                        </a>
+                        <a href="/my-profile" class="p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition text-center">
+                            <svg class="w-8 h-8 mx-auto text-purple-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                            <span class="text-sm font-medium text-purple-800">My Profile</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!Auth.isAuthenticated()) {
+                window.location.href = '/';
+                return;
+            }
+
+            const user = Auth.getUser();
+            document.getElementById('userName').textContent = user.username;
+            document.getElementById('userRole').textContent = user.role.replace('_', ' ').toUpperCase();
+
+            const isEmployee = user.role === 'employee';
+
+            if (isEmployee) {
+                document.getElementById('totalEmployees').parentElement.parentElement.style.display = 'none';
+                document.getElementById('monthlyPayroll').parentElement.parentElement.style.display = 'none';
+            }
+
+            try {
+                const stats = await API.get('/dashboard/stats');
+                
+                if (stats && !stats.error) {
+                    if (!isEmployee) {
+                        document.getElementById('totalEmployees').textContent = stats.total_employees || 0;
+                    }
+                    
+                    if (stats.monthly_payroll) {
+                        document.getElementById('monthlyPayroll').textContent = UI.formatCurrency(stats.monthly_payroll.total_net);
+                    } else if (!isEmployee) {
+                        document.getElementById('monthlyPayroll').textContent = 'Not processed';
+                    }
+                    
+                    document.getElementById('pendingLeaves').textContent = stats.pending_leaves || 0;
+                    document.getElementById('pendingClaims').textContent = stats.pending_reimbursements || 0;
+                } else {
+                    UI.showAlert(stats?.error || 'Failed to load stats', 'danger');
+                }
+
+                const activity = await API.get('/dashboard/recent-activity');
+                if (activity && !activity.error) {
+                    let html = '<ul class="space-y-3">';
+                    
+                    if (isEmployee) {
+                        if (activity.recent_leaves && activity.recent_leaves.length > 0) {
+                            activity.recent_leaves.forEach(leave => {
+                                html += `<li class="flex items-center gap-3 text-sm">
+                                    <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+                                    <span>Leave ${leave.status} - ${UI.formatDate(leave.start_date)} (${leave.leave_type?.name || ''})</span>
+                                </li>`;
+                            });
+                        }
+                        if (activity.recent_reimbursements && activity.recent_reimbursements.length > 0) {
+                            activity.recent_reimbursements.forEach(r => {
+                                html += `<li class="flex items-center gap-3 text-sm">
+                                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                                    <span>Claim ${r.status} - ${r.reimb_type?.name || ''}</span>
+                                </li>`;
+                            });
+                        }
+                    } else {
+                        if (activity.recent_employees && activity.recent_employees.length > 0) {
+                            activity.recent_employees.forEach(emp => {
+                                html += `<li class="flex items-center gap-3 text-sm">
+                                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                                    <span>New employee: <strong>${emp.first_name} ${emp.last_name || ''}</strong> (${emp.employee_code})</span>
+                                </li>`;
+                            });
+                        }
+                        
+                        if (activity.recent_leaves && activity.recent_leaves.length > 0) {
+                            activity.recent_leaves.slice(0, 3).forEach(leave => {
+                                html += `<li class="flex items-center gap-3 text-sm">
+                                    <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+                                    <span>Leave ${leave.status} - ${UI.formatDate(leave.start_date)}</span>
+                                </li>`;
+                            });
+                        }
+                    }
+                    
+                    html += '</ul>';
+                    document.getElementById('recentActivity').innerHTML = html || '<p class="text-gray-500 text-sm">No recent activity</p>';
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        });
+    </script>
+</body>
+</html>

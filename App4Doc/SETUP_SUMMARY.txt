@@ -1,0 +1,221 @@
+================================================================================
+DR. APPOINTMENT SYSTEM - COMPLETE SETUP DOCUMENTATION
+================================================================================
+
+Date: April 28, 2026
+Project: Doctor Appointment System (Psychiatry)
+================================================================================
+
+SECTION 1: SYSTEM OVERVIEW
+================================================================================
+
+A full-featured Doctor Appointment Scheduling System with:
+- MySQL Database
+- OTP Email Verification
+- Gmail SMTP Integration
+- Role-based Dashboard (Admin, SuperUser, Visitor, Guest)
+- 30-minute Time Slot Booking
+- Color-coded Slots (White=Available, Pink=Visitor Booked, Sky Blue=Auto-booked)
+- Session Notes with Psychological Analysis
+- Prescription & Next Appointment Auto-booking
+
+================================================================================
+SECTION 2: FILE STRUCTURE
+================================================================================
+
+C:\DoctorAppointment\
+├── api/
+│   ├── appointments.php    - Appointment CRUD
+│   ├── database.php       - MySQL connection
+│   ├── login.php         - User login
+│   ├── logout.php       - Logout
+│   ├── mailer.php       - Gmail SMTP sender
+│   ├── send-otp.php     - OTP sending
+│   ├── signup.php       - Visitor registration
+│   ├── users.php        - User management
+│   └── verify-otp.php   - OTP verification
+├── css/
+│   └── style.css        - Complete styling
+├── js/
+│   ├── auth.js        - Login/Signup JS
+│   ├── book.js       - Booking JS
+│   └── dashboard.js   - Admin dashboard JS
+├── index.html          - Login/Signup page
+├── home.html         - Landing page
+├── book.html        - Visitor booking
+├── dashboard.html   - Admin Dashboard
+├── database.sql    - MySQL schema
+├── SPEC.md        - Specification
+└── start.bat     - Server starter
+
+================================================================================
+SECTION 3: CREDENTIALS
+================================================================================
+
+DATABASE:
+- Database Name: DrAppointment
+- MySQL Root Password: !!April@2026!!
+
+DEFAULT LOGIN ACCOUNTS:
+1. Admin:     udaykarve@gmail.com     / password123
+2. SuperUser: karveUdayRavindra@gmail.com / password123
+
+GMAIL SMTP:
+- Email: doctorbhat949@gmail.com
+- App Password: cuohbtwpwlprqlmi
+
+================================================================================
+SECTION 4: HOW TO RUN
+================================================================================
+
+1. Start MySQL Server (ensure MySQL80 service is running)
+
+2. Start PHP Server:
+   Open command prompt and run:
+   php -S localhost:5959 -t C:\DoctorAppointment
+
+3. Access the application:
+   http://localhost:5959
+
+================================================================================
+SECTION 5: FEATURES
+================================================================================
+
+VISITOR SIGNUP:
+- Enter name, phone, email
+- OTP sent to email for verification
+- Set password after OTP verification
+- Can book appointments
+
+TIME SLOTS:
+- 30-minute sessions
+- Working hours: 9:00 AM - 6:30 PM
+- Color coding:
+  * White (#ffffff) = Available
+  * Pink (#ff69b4) = Booked by Visitor
+  * Sky Blue (#87CEEB) = Auto-booked Next Appointment
+
+ADMIN/SUPERUSER DASHBOARD:
+- Quick stats (Total Visitors, Today's Appointments, Pending, Completed)
+- Today's Appointments list
+- All Appointments management
+- Book for Patient (VIP booking)
+- User Management (Activate/Deactivate, Change Password)
+- Session Notes with:
+  * Session Notes
+  * Psychological Analysis
+  * Important Information
+  * Prescription
+  * Next Appointment (auto-books slot)
+
+EMAIL NOTIFICATIONS:
+- OTP emails to visitors
+- New appointment notifications to admin emails:
+  * udaykarve@gmail.com
+  * karveUdayRavindra@gmail.com
+- VIP credentials when created by admin
+- Account activation/deactivation notices
+
+================================================================================
+SECTION 6: COLORscheme
+================================================================================
+
+Primary:     #1e3a5f (Dark Navy Blue)
+Secondary:   #3498db (Ocean Blue)
+Accent:      #e74c3c (Coral Red)
+Success:    #27ae60 (Emerald Green)
+Warning:    #f39c12 (Amber)
+Background: #f0f2f5 (Light Gray)
+Text:       #2c3e50 (Dark Slate)
+
+================================================================================
+SECTION 7: API ENDPOINTS
+================================================================================
+
+POST /api/login.php
+  Body: {"email": "...", "password": "..."}
+
+POST /api/send-otp.php
+  Body: {"email": "..."}
+
+POST /api/verify-otp.php
+  Body: {"email": "...", "otp": "..."}
+
+POST /api/signup.php
+  Body: {"full_name": "...", "email": "...", "phone": "...", "password": "..."}
+
+GET  /api/appointments.php?action=getSlots&date=YYYY-MM-DD
+GET  /api/appointments.php?action=getTodayAppointments
+GET  /api/appointments.php?action=getAllAppointments
+POST /api/appointments.php
+  Body: {"date": "...", "time_slot": "...", "booking_type": "..."}
+
+GET  /api/users.php?action=getAllUsers
+GET  /api/users.php?action=getDashboardStats
+POST /api/users.php
+  Body: {"user_type": "...", "full_name": "...", "email": "...", "phone": "..."}
+
+================================================================================
+SECTION 8: ISSUES & SOLUTIONS
+================================================================================
+
+ISSUE: Network Error during OTP sending
+CAUSE: Debug output from mailer was corrupting JSON response
+SOLUTION: Removed all echo/print statements from mailer.php
+
+ISSUE: Gmail SMTP Auth Failed
+CAUSE: Incorrect App Password
+SOLUTION: Generated new App Password from google account
+
+ISSUE: MySQL Connection Failed
+CAUSE: Wrong password
+SOLUTION: Used correct password !!April@2026!!
+
+================================================================================
+SECTION 9: CONVERSATION SUMMARY
+================================================================================
+
+April 27, 2026 - Initial Setup:
+- Created all PHP API files for login, signup, OTP, appointments, users
+- Created HTML pages: index.html, home.html, book.html, dashboard.html
+- Created CSS with complete styling
+- Created JavaScript for all functionality
+
+April 27, 2026 - Database Setup:
+- Initially used SQLite due to MySQL auth issues
+- Later switched to MySQL when correct password provided (!!April@2026!!)
+- Created database 'DrAppointment' with users, appointments, otp_verification tables
+
+April 27, 2026 - Gmail Setup:
+- First App Password: guif lahe sdqy ysfd (rejected by Gmail)
+- Second App Password: cuohbtwp wlpr qlmi (worked!)
+- Email: doctorbhat949@gmail.com
+
+April 27, 2026 - Email Logging:
+- All emails logged to api/email-log.txt
+- SMTP was initially failing due to auth issues
+- Final solution: Gmail App Password works
+
+April 27, 2026 - Fixed "Network Error":
+- Debug output from mailer.php was breaking JSON responses
+- Cleaned up mailer.php to remove all echo statements
+- Rewrote send-otp.php to be cleaner
+
+================================================================================
+SECTION 10: FINAL STATUS
+================================================================================
+
+[✓] MySQL Database: DrAppointment (with password !!April@2026!!)
+[✓] PHP Server: localhost:5959
+[✓] Gmail SMTP: Working (doctorbhat949@gmail.com)
+[✓] OTP Verification: Working
+[✓] Appointment Booking: Working
+[✓] Admin Dashboard: Working
+
+DEFAULT ACCOUNTS:
+- Admin: udaykarve@gmail.com / password123
+- SuperUser: karveUdayRavindra@gmail.com / password123
+
+================================================================================
+END OF DOCUMENTATION
+================================================================================

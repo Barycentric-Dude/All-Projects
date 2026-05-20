@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Dr. Appointment</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header style="background: var(--primary); padding: 16px 0; position: fixed; width: 100%; top: 0; z-index: 100;">
+        <div class="container flex-between">
+            <a href="home.html" style="color: white; display: flex; align-items: center; gap: 12px;">
+                <span style="width: 42px; height: 42px; background: rgba(255,255,255,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;"><i class="fas fa-user-md"></i></span>
+                <span style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">Dr. Appointment</span>
+            </a>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <span id="user-name" style="color: white; margin-right: 8px;"></span>
+                <button onclick="logout()" class="btn btn-outline" style="border-color: white; color: white; padding: 8px 16px;">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <div style="padding-top: 100px; padding-bottom: 40px;">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Book Your Appointment</h1>
+            </div>
+            
+            <div class="alert alert-error hidden" id="booking-error"></div>
+            <div class="alert alert-success hidden" id="booking-success"></div>
+            
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <div class="date-picker">
+                        <label for="booking-date" style="font-weight: 500;">Select Date:</label>
+                        <input type="date" id="booking-date" onchange="loadSlots()">
+                    </div>
+                </div>
+                
+                <div class="slots-grid" id="slots-container">
+                </div>
+                
+                <div class="slots-legend">
+                    <div class="legend-item">
+                        <div class="legend-color available"></div>
+                        <span>Available</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color visitor"></div>
+                        <span>Booked by Patient</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color auto"></div>
+                        <span>Auto-booked Next</span>
+                    </div>
+                </div>
+                
+                <div style="text-align:center; margin-top: 24px;">
+                    <button class="btn btn-primary btn-lg" onclick="openConfirmModal()" id="book-now-btn" disabled>
+                        <i class="fas fa-calendar-check"></i> Book Appointment
+                    </button>
+                    <p id="selected-slot-info" style="color:var(--text-secondary); margin-top:8px; font-size:0.9rem;">Select a time slot above to book</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">My Appointments</h3>
+                </div>
+                <div class="card-body">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="my-appointments">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirm Appointment</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Book appointment for:</p>
+                <h2 id="confirm-date" style="margin: 12px 0; color: var(--secondary);"></h2>
+                <h3 id="confirm-time" style="color: var(--primary);"></h3>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmBooking()">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/book.js"></script>
+</body>
+</html>

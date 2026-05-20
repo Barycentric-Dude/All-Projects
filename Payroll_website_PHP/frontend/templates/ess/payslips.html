@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Payslips - PayCorp Payroll</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header"><h2>PayCorp</h2><p>Payroll Management System</p></div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>Dashboard</a>
+            <a href="/employees"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>Employees</a>
+            <a href="/attendance"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>Attendance</a>
+            <a href="/leaves"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>Leave Management</a>
+            <div class="sidebar-section">Payroll</div>
+            <a href="/formula-designer"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>Formula Designer</a>
+            <a href="/payroll"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>Payroll Processing</a>
+            <a href="/my-payslips" class="active"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>Payslips</a>
+            <div class="sidebar-section">More</div>
+            <a href="/reimbursements"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"></path></svg>Reimbursements</a>
+            <a href="/reports"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>Reports</a>
+            <a href="/my-profile"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>My Profile</a>
+            <a href="#" onclick="logout(); return false;"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4V7a2 2 0 00-2-2h-4"></path></svg>Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <h1 class="text-xl font-semibold text-gray-800">My Payslips</h1>
+            <div class="flex items-center gap-4">
+                <span id="userName" class="text-sm text-gray-600"></span>
+                <a href="/dashboard" class="btn btn-outline btn-sm">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div id="alertContainer"></div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Payslip History</h3>
+                    <div class="flex gap-2">
+                        <select id="employeeFilter" onchange="loadPayslips()" class="form-control w-48 hidden">
+                            <option value="">All Employees</option>
+                        </select>
+                        <select id="yearFilter" onchange="loadPayslips()" class="form-control w-32">
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Month</th><th>Gross Salary</th><th>Earnings</th><th>Deductions</th><th>Net Pay</th><th>Actions</th></tr></thead>
+                        <tbody id="payslipsBody">
+                            <tr><td colspan="6" class="text-center py-8">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payslip Detail Modal -->
+    <div id="payslipModal" class="modal">
+        <div class="modal-content max-w-4xl">
+            <div class="modal-header">
+                <h3 id="payslipModalTitle">Payslip Details</h3>
+                <button onclick="UI.hideModal('payslipModal')" class="text-gray-400 hover:text-gray-600"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            </div>
+            <div class="modal-body" id="payslipModalContent"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!Auth.isAuthenticated()) { window.location.href = '/'; return; }
+
+            const user = Auth.getUser();
+            document.getElementById('userName').textContent = user.username;
+
+            await loadEmployees();
+            loadPayslips();
+        });
+
+        async function loadEmployees() {
+            const user = Auth.getUser();
+            if (user.role === 'admin' || user.role === 'hr_manager') {
+                const data = await API.get('/employees?per_page=100');
+                if (data && data.employees) {
+                    const select = document.getElementById('employeeFilter');
+                    select.classList.remove('hidden');
+                    data.employees.forEach(emp => {
+                        const opt = document.createElement('option');
+                        opt.value = emp.id;
+                        opt.textContent = `${emp.employee_code} - ${emp.first_name} ${emp.last_name || ''}`;
+                        select.appendChild(opt);
+                    });
+                }
+            }
+        }
+
+        async function loadPayslips() {
+            const year = document.getElementById('yearFilter').value;
+            const employeeId = document.getElementById('employeeFilter').value;
+            
+            let url = `/payslips?year=${year}`;
+            if (employeeId) url += `&employee_id=${employeeId}`;
+            
+            const data = await API.get(url);
+
+            if (data && data.payslips) {
+                const tbody = document.getElementById('payslipsBody');
+                const isEmployee = Auth.getUser().role === 'employee';
+                
+                if (data.payslips.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-gray-500">No payslips found</td></tr>';
+                    return;
+                }
+
+                const thRow = document.querySelector('#payslipsBody').closest('table').querySelector('thead tr');
+                if (!isEmployee && !document.getElementById('employeeCol')) {
+                    const th = document.createElement('th');
+                    th.id = 'employeeCol';
+                    th.textContent = 'Employee';
+                    thRow.insertBefore(th, thRow.firstChild);
+                }
+
+                tbody.innerHTML = data.payslips.map(p => `
+                    <tr>
+                        ${!isEmployee ? `<td>${p.employee_code || '-'}</td>` : ''}
+                        <td><strong>${UI.getMonthName(p.month)} ${p.year}</strong></td>
+                        <td>${UI.formatCurrency(p.record?.gross_salary)}</td>
+                        <td>${UI.formatCurrency(p.record?.total_earnings)}</td>
+                        <td>${UI.formatCurrency(p.record?.total_deductions)}</td>
+                        <td><strong>${UI.formatCurrency(p.record?.net_salary)}</strong></td>
+                        <td class="flex gap-2">
+                            <button onclick="viewPayslip(${p.id})" class="btn btn-outline btn-sm">View</button>
+                            ${p.file_path ? `<button onclick="downloadPayslip(${p.id})" class="btn btn-primary btn-sm">Download</button>` : '<span class="text-gray-400 text-sm">Not generated</span>'}
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        async function downloadPayslip(id) {
+            const token = Auth.getToken();
+            try {
+                const response = await fetch(`/api/payslips/${id}/download`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!response.ok) {
+                    const err = await response.json().catch(() => ({}));
+                    alert(err.error || 'Download failed');
+                    return;
+                }
+                const blob = await response.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `payslip_${id}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            } catch (e) {
+                alert('Download failed. Please try again.');
+            }
+        }
+
+        async function viewPayslip(id) {
+            const data = await API.get(`/payslips/${id}`);
+            if (data && data.record) {
+                const rec = data.record;
+                document.getElementById('payslipModalTitle').textContent = `Payslip - ${UI.getMonthName(data.payslip.month)} ${data.payslip.year}`;
+                
+                let html = `
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div><strong>Employee:</strong> ${rec.employee_name}</div>
+                        <div><strong>Days Present:</strong> ${rec.days_present}</div>
+                        <div><strong>Days Absent:</strong> ${rec.days_absent}</div>
+                        <div><strong>LOP Days:</strong> ${rec.lop_days}</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-green-700 mb-2">Earnings</h4>
+                            <table class="w-full text-sm">
+                                <tbody>
+                                    ${rec.components?.filter(c => c.component_type === 'earning').map(c => `
+                                        <tr><td class="py-1">${c.component_name}</td><td class="text-right">${UI.formatCurrency(c.value)}</td></tr>
+                                    `).join('') || '<tr><td colspan="2">No earnings</td></tr>'}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-red-700 mb-2">Deductions</h4>
+                            <table class="w-full text-sm">
+                                <tbody>
+                                    ${rec.components?.filter(c => c.component_type === 'deduction').map(c => `
+                                        <tr><td class="py-1">${c.component_name}</td><td class="text-right">${UI.formatCurrency(c.value)}</td></tr>
+                                    `).join('') || '<tr><td colspan="2">No deductions</td></tr>'}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-blue-50 rounded text-center">
+                        <span class="text-lg font-bold text-blue-800">Net Salary: ${UI.formatCurrency(rec.net_salary)}</span>
+                    </div>
+                `;
+                
+                document.getElementById('payslipModalContent').innerHTML = html;
+                UI.showModal('payslipModal');
+            }
+        }
+    </script>
+</body>
+</html>

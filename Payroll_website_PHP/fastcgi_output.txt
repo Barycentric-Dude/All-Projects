@@ -1,0 +1,12 @@
+﻿<system.webServer>
+  <fastCgi>
+    <application fullPath="C:\PHP\php-cgi.exe">
+      <environmentVariables>
+      </environmentVariables>
+    </application>
+    <application fullPath="C:\Users\udayk\AppData\Local\Programs\Python\Python311\python.exe" arguments="C:\Users\udayk\AppData\Local\Programs\Python\Python311\Lib\site-packages\wfastcgi.py" signalBeforeTerminateSeconds="30">
+      <environmentVariables>
+      </environmentVariables>
+    </application>
+  </fastCgi>
+</system.webServer>
